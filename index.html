@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F5F2ED">
+<title>מנהל עובד מחליף · Hub2Care</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2ED;
+  --bg-soft: #EFEAE0;
+  --card: #FFFFFF;
+  --border: #E5DFD5;
+  --border-strong: #D4CCBE;
+  --ink: #1F1F1F;
+  --ink-soft: #4A4A4A;
+  --ink-mute: #7A7268;
+  --accent: #4A5D4F;
+  --accent-soft: #E8EDE9;
+  --accent-deep: #2F3F35;
+  --warn: #8B2B2B;
+  --warn-soft: #F7E8E8;
+  --gold: #A88B5C;
+  --shadow: 0 1px 2px rgba(31,31,31,0.04), 0 4px 12px rgba(31,31,31,0.04);
+  --shadow-lg: 0 4px 20px rgba(31,31,31,0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+  --font-display: 'Frank Ruhl Libre', 'EB Garamond', serif;
+  --font-body: 'Heebo', 'Noto Sans', sans-serif;
+  --font-print-he: 'Frank Ruhl Libre', serif;
+  --font-print-en: 'EB Garamond', 'Noto Sans', serif;
+  --font-print-ml: 'Noto Sans Malayalam', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: 88px;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(74,93,79,0.025) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(168,139,92,0.025) 0%, transparent 40%);
+}
+
+/* ─── App shell ─── */
+
+.app-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-header.with-back .back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+}
+.app-header .back-btn:hover { background: var(--bg-soft); }
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand .brand-mark {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  align-self: center;
+}
+.brand .brand-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.app-main {
+  padding: 18px 18px 32px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ─── Home dashboard ─── */
+
+.hero {
+  margin: 8px 0 22px;
+  padding: 22px 22px 26px;
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-soft) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(74,93,79,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.hero-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(212,204,190,0.5);
+  font-size: 13px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-status.empty { color: var(--ink-mute); }
+.hero-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.hero-status.empty .dot { background: var(--ink-mute); }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 24px 0 12px;
+  padding-right: 4px;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  transition: all .18s ease;
+  text-align: right;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+  position: relative;
+}
+.tile:hover, .tile:active {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--accent-deep);
+}
+.tile-icon.warn { background: var(--warn-soft); color: var(--warn); }
+.tile-icon.gold { background: rgba(168,139,92,0.12); color: var(--gold); }
+.tile-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.tile-desc {
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  line-height: 1.4;
+  margin-top: -4px;
+}
+.tile-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  min-width: 22px;
+  text-align: center;
+}
+
+.tile-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  min-height: auto;
+  padding: 14px 16px;
+}
+.tile-wide .tile-icon { margin-left: 4px; }
+.tile-wide .tile-content { flex: 1; }
+.tile-wide .tile-title { font-size: 15px; }
+.tile-wide .tile-desc { margin-top: 2px; font-size: 12px; }
+.tile-wide .tile-arrow { color: var(--ink-mute); font-size: 18px; }
+
+/* ─── Cards & forms ─── */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: -0.005em;
+}
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.field .hint {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"],
+.field input[type="tel"],
+.field input[type="email"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: all .15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(74,93,79,0.08);
+}
+.field textarea { resize: vertical; min-height: 80px; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-row .field { margin-bottom: 14px; }
+
+/* radio/checkbox group */
+.radio-group, .check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.radio-group.inline, .check-group.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: all .15s ease;
+  user-select: none;
+}
+.opt:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 500;
+}
+.opt input { accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
+.radio-group.inline .opt, .check-group.inline .opt { flex: 1 1 auto; }
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .15s ease;
+  text-decoration: none;
+  min-height: 48px;
+  line-height: 1;
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover { background: var(--bg-soft); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: transparent;
+  padding: 10px 12px;
+}
+.btn-ghost:hover { background: var(--bg-soft); color: var(--ink); }
+.btn-danger {
+  background: transparent;
+  color: var(--warn);
+  border-color: var(--border);
+}
+.btn-danger:hover { background: var(--warn-soft); border-color: var(--warn); }
+.btn-warning {
+  background: transparent;
+  color: var(--gold);
+  border-color: var(--border);
+}
+.btn-warning:hover { background: rgba(168,139,92,0.10); border-color: var(--gold); }
+.btn-block { width: 100%; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-row .btn { flex: 1 1 auto; }
+
+/* ─── Bottom nav ─── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  z-index: 40;
+}
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--ink-mute);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 8px;
+  transition: all .15s ease;
+}
+.nav-btn .nav-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+.nav-btn .nav-label {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.nav-btn.active { color: var(--accent-deep); }
+.nav-btn.active .nav-icon { transform: translateY(-1px); }
+
+/* ─── Lists ─── */
+.list-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.list-item-main { flex: 1; min-width: 0; }
+.list-item-title {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.list-item-meta {
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.list-item-amount {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--accent-deep);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-mute);
+}
+.empty-state .empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+.empty-state .empty-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.empty-state .empty-desc { font-size: 13px; line-height: 1.5; }
+
+/* checklist */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .15s ease;
+  user-select: none;
+}
+.check-item:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.check-item input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.check-item-text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.check-item:has(input:checked) .check-item-text {
+  color: var(--accent-deep);
+  text-decoration: line-through;
+  text-decoration-color: rgba(74,93,79,0.4);
+}
+
+/* rules */
+.rule-banner {
+  background: var(--warn-soft);
+  border: 1px solid rgba(139,43,43,0.25);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.rule-banner-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--warn);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rule-banner-text {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.rule-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.rule-card.critical {
+  border-color: rgba(139,43,43,0.35);
+  background: linear-gradient(180deg, var(--warn-soft) 0%, rgba(247,232,232,0.3) 100%);
+}
+.rule-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--ink-mute);
+  line-height: 1;
+  min-width: 32px;
+}
+.rule-card.critical .rule-num { color: var(--warn); }
+.rule-content { flex: 1; }
+.rule-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16.5px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.rule-card.critical .rule-title { color: var(--warn); font-weight: 600; }
+.rule-text {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* summary cards (payments) */
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+}
+.stat-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.stat-value.accent { color: var(--accent-deep); }
+
+/* divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  max-width: 90%;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* loading overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(245,242,237,0.85);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  flex-direction: column;
+  gap: 18px;
+}
+.loading-overlay.show { display: flex; }
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+/* settings/lang */
+.lang-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lang-pick {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all .15s ease;
+  font-family: inherit;
+}
+.lang-pick.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.lang-pick-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.lang-pick.active .lang-pick-name { color: var(--accent-deep); }
+.lang-pick-native {
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+/* signature block (in receipts list) */
+.receipt-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+.receipt-date {
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.receipt-amount {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--accent-deep);
+}
+.receipt-meta {
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.receipt-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.receipt-actions .btn { padding: 8px 12px; min-height: 36px; font-size: 13px; flex: 1; }
+
+/* note item */
+.note-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.note-date {
+  font-size: 11px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.note-text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.note-del {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: none;
+  border: none;
+  color: var(--ink-mute);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.note-del:hover { background: var(--warn-soft); color: var(--warn); }
+
+/* ─── Print container (hidden, used for PDF) ─── */
+#print-container {
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
+  width: 794px; /* A4 width at 96dpi */
+  background: white;
+  padding: 56px 64px;
+  font-size: 13px;
+  color: #1a1a1a;
+}
+.print-page { background: white; }
+
+.print-he { direction: rtl; text-align: right; font-family: var(--font-print-he); }
+.print-en { direction: ltr; text-align: left; font-family: var(--font-print-en); }
+.print-ru { direction: ltr; text-align: left; font-family: var(--font-print-en); }
+.print-tl { direction: ltr; text-align: left; font-family: var(--font-print-en); }
+.print-ml { direction: ltr; text-align: left; font-family: var(--font-print-ml); }
+
+.print-header {
+  border-bottom: 1.5px solid #1a1a1a;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.print-brand {
+  font-family: var(--font-print-he);
+  font-weight: 700;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+.print-en .print-brand, .print-ru .print-brand, .print-tl .print-brand, .print-ml .print-brand {
+  font-family: var(--font-print-en);
+}
+.print-meta {
+  font-size: 10.5px;
+  color: #666;
+  letter-spacing: 0.04em;
+}
+.print-title {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 6px;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.print-subtitle {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 22px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.print-binding-note {
+  background: #FBF5E8;
+  border: 1px solid #E0D4B5;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: #6B5A2A;
+  margin-bottom: 22px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+.print-section {
+  margin-bottom: 18px;
+}
+.print-section-title {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d4cdc0;
+}
+.print-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  border-bottom: 1px dotted #d4cdc0;
+  gap: 14px;
+}
+.print-row .pl { color: #555; min-width: 35%; }
+.print-row .pv { color: #1a1a1a; font-weight: 500; flex: 1; text-align: end; word-break: break-word; }
+.print-en .print-row .pv, .print-ru .print-row .pv, .print-tl .print-row .pv, .print-ml .print-row .pv { text-align: right; }
+.print-he .print-row .pv { text-align: left; }
+.print-list {
+  font-size: 12.5px;
+  line-height: 1.7;
+  padding-inline-start: 18px;
+}
+.print-list li { margin-bottom: 2px; }
+.print-text {
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+.print-checklist {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.print-checklist .pchk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.print-checklist .pbox {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.2px solid #1a1a1a;
+  text-align: center;
+  font-size: 10px;
+  line-height: 11px;
+  flex-shrink: 0;
+}
+.print-checklist .pbox.checked::before { content: '✓'; }
+.print-rule-critical {
+  background: #FAEDED;
+  border: 1px solid #C99A9A;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7A2222;
+}
+.print-signatures {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.print-sig-line {
+  border-top: 1px solid #1a1a1a;
+  margin-top: 36px;
+  padding-top: 6px;
+  font-size: 11px;
+  color: #555;
+}
+.print-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #d4cdc0;
+  font-size: 10px;
+  color: #888;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* small screens */
+@media (max-width: 380px) {
+  .tile-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-row .stat:nth-child(3) { grid-column: 1 / -1; }
+  .field-row { grid-template-columns: 1fr; }
+  .lang-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header" id="appHeader">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <span>Hub2Care</span>
+    <span class="brand-sub">· מחליף</span>
+  </div>
+  <div id="headerExtra"></div>
+</header>
+
+<main class="app-main" id="appMain"></main>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-screen="home"><span class="nav-icon">⌂</span><span class="nav-label">בית</span></button>
+  <button class="nav-btn" data-screen="contract"><span class="nav-icon">⎙</span><span class="nav-label">הסכם</span></button>
+  <button class="nav-btn" data-screen="payments"><span class="nav-icon">₪</span><span class="nav-label">תשלומים</span></button>
+  <button class="nav-btn" data-screen="rules"><span class="nav-icon">⚠</span><span class="nav-label">כללים</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">מכין PDF…</div>
+</div>
+
+<div id="print-container"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   Caregiver Replacement Manager · Hub2Care
+   Self-contained app · localStorage only · Hebrew master + 4 langs
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── Languages ──────────────────────────────────────────────── */
+const LANGS = {
+  he: { name: 'עברית', native: 'עברית', dir: 'rtl', code: 'he' },
+  en: { name: 'אנגלית', native: 'English', dir: 'ltr', code: 'en' },
+  ru: { name: 'רוסית', native: 'Русский', dir: 'ltr', code: 'ru' },
+  tl: { name: 'טאגלוג', native: 'Tagalog', dir: 'ltr', code: 'tl' },
+  ml: { name: 'מליאלאם', native: 'മലയാളം', dir: 'ltr', code: 'ml' }
+};
+
+/* ─── Translations for printed documents ─────────────────────── */
+/* Hebrew is the legally binding master. Other languages are translation aids.
+   Each key holds an object { he, en, ru, tl, ml } */
+const T = {
+  /* document headers */
+  contractTitle: {
+    he: 'הסכם העסקה — עובד/ת זר/ה מחליף/ה (סיעוד)',
+    en: 'Employment Agreement — Replacement Foreign Caregiver',
+    ru: 'Трудовой договор — Иностранный работник по замещению (уход)',
+    tl: 'Kasunduan sa Pagtatrabaho — Pansamantalang Banyagang Tagapag-alaga',
+    ml: 'തൊഴിൽ കരാർ — പകരക്കാരനായ വിദേശ പരിചാരകൻ'
+  },
+  contractSubtitle: {
+    he: 'מסמך זה נועד ליצור בהירות, תיאום ציפיות ושקיפות בין הצדדים, תוך שמירה על זכויות העובד/ת ועל רווחתו/ה ובטיחותו/ה של המטופל/ת.',
+    en: 'This agreement is intended to create clarity, alignment of expectations and transparency between the parties, while preserving the rights of the worker and the wellbeing and safety of the patient.',
+    ru: 'Настоящий договор призван обеспечить ясность, согласование ожиданий и прозрачность между сторонами, сохраняя при этом права работника, благополучие и безопасность пациента.',
+    tl: 'Ang kasunduang ito ay naglalayong magbigay ng linaw, pagkakatugma ng mga inaasahan at transparency sa pagitan ng mga partido, habang iginagalang ang mga karapatan ng manggagawa at ang kapakanan at kaligtasan ng pasyente.',
+    ml: 'കക്ഷികൾക്കിടയിൽ വ്യക്തത, പ്രതീക്ഷകളുടെ പൊരുത്തം, സുതാര്യത എന്നിവ സൃഷ്ടിക്കാനും, തൊഴിലാളിയുടെ അവകാശങ്ങൾ, രോഗിയുടെ ക്ഷേമം, സുരക്ഷിതത്വം എന്നിവ സംരക്ഷിക്കാനും വേണ്ടിയുള്ളതാണ് ഈ കരാർ.'
+  },
+  bindingNotice: {
+    he: 'הגרסה העברית של מסמך זה היא הגרסה המחייבת מבחינה משפטית. יתר הגרסאות הינן תרגום עזר בלבד.',
+    en: 'The Hebrew version of this document is the legally binding version. Other languages are provided as translation aids only.',
+    ru: 'Версия настоящего документа на иврите является юридически обязывающей. Другие языки представлены только в качестве вспомогательного перевода.',
+    tl: 'Ang Hebreo na bersyon ng dokumentong ito ang legal na may bisa. Ang ibang mga wika ay ibinibigay bilang tulong sa pagsasalin lamang.',
+    ml: 'ഈ പ്രമാണത്തിന്റെ ഹീബ്രു പതിപ്പ് നിയമപരമായി ബാധകമാണ്. മറ്റ് ഭാഷകൾ വിവർത്തന സഹായമായി മാത്രം നൽകിയിരിക്കുന്നു.'
+  },
+  date: { he: 'תאריך', en: 'Date', ru: 'Дата', tl: 'Petsa', ml: 'തീയതി' },
+  signedOn: { he: 'נחתם ביום', en: 'Signed on', ru: 'Подписано', tl: 'Nilagdaan sa', ml: 'ഒപ്പിട്ട തീയതി' },
+
+  /* parties */
+  s1: { he: 'סעיף 1 · הצדדים', en: 'Section 1 · The Parties', ru: 'Раздел 1 · Стороны', tl: 'Seksyon 1 · Ang mga Partido', ml: 'വിഭാഗം 1 · കക്ഷികൾ' },
+  employer: { he: 'המעסיק/ה', en: 'Employer', ru: 'Работодатель', tl: 'Tagapag-empleyo', ml: 'തൊഴിൽ ദാതാവ്' },
+  worker: { he: 'העובד/ת', en: 'Worker', ru: 'Работник', tl: 'Manggagawa', ml: 'തൊഴിലാളി' },
+  fullName: { he: 'שם מלא', en: 'Full name', ru: 'Полное имя', tl: 'Buong pangalan', ml: 'പൂർണ്ണ നാമം' },
+  idNum: { he: 'מספר ת״ז', en: 'ID number', ru: 'Номер удостоверения', tl: 'ID number', ml: 'തിരിച്ചറിയൽ നമ്പർ' },
+  passport: { he: 'מספר דרכון', en: 'Passport number', ru: 'Номер паспорта', tl: 'Passport number', ml: 'പാസ്പോർട്ട് നമ്പർ' },
+  address: { he: 'כתובת', en: 'Address', ru: 'Адрес', tl: 'Tirahan', ml: 'വിലാസം' },
+  phone: { he: 'טלפון', en: 'Phone', ru: 'Телефон', tl: 'Telepono', ml: 'ഫോൺ' },
+  country: { he: 'ארץ מוצא', en: 'Country of origin', ru: 'Страна происхождения', tl: 'Bansang pinagmulan', ml: 'ഉത്ഭവ രാജ്യം' },
+
+  /* nature */
+  s2: { he: 'סעיף 2 · מהות ההעסקה', en: 'Section 2 · Nature of Employment', ru: 'Раздел 2 · Характер занятости', tl: 'Seksyon 2 · Kalikasan ng Trabaho', ml: 'വിഭാഗം 2 · തൊഴിലിന്റെ സ്വഭാവം' },
+  s2body: {
+    he: 'העובד/ת מועסק/ת כמטפל/ת סיעודי/ת מחליף/ה. מדובר בהעסקה זמנית בלבד עבור היעדרות העובד/ת הקבוע/ה. אין כל התחייבות מצד המעסיק/ה להמשך העסקה לאחר חזרת העובד/ת הקבוע/ה.',
+    en: 'The worker is employed as a replacement caregiver. This is strictly temporary employment to cover the absence of the regular caregiver. The employer makes no commitment to continued employment after the regular caregiver returns.',
+    ru: 'Работник нанят в качестве замещающего ухаживающего. Это исключительно временное трудоустройство на период отсутствия постоянного работника. Работодатель не берёт на себя обязательств о продолжении трудоустройства после возвращения постоянного работника.',
+    tl: 'Ang manggagawa ay tinanggap bilang pansamantalang tagapag-alaga. Ito ay panandalian lamang upang punan ang pagliban ng regular na manggagawa. Ang tagapag-empleyo ay walang pananagutan na ipagpatuloy ang trabaho pagkatapos bumalik ang regular na manggagawa.',
+    ml: 'തൊഴിലാളിയെ പകരക്കാരനായ പരിചാരകനായി നിയമിച്ചിരിക്കുന്നു. സ്ഥിര തൊഴിലാളിയുടെ അസാന്നിധ്യത്തിൽ മാത്രമുള്ള താൽക്കാലിക ജോലിയാണിത്. സ്ഥിര തൊഴിലാളി തിരിച്ചെത്തിയ ശേഷം തുടർന്നുള്ള ജോലിക്ക് തൊഴിൽ ദാതാവിന് യാതൊരു ബാധ്യതയും ഇല്ല.'
+  },
+
+  /* period */
+  s3: { he: 'סעיף 3 · תקופת ההעסקה', en: 'Section 3 · Period of Employment', ru: 'Раздел 3 · Срок занятости', tl: 'Seksyon 3 · Panahon ng Trabaho', ml: 'വിഭാഗം 3 · തൊഴിൽ കാലയളവ്' },
+  startDate: { he: 'תאריך התחלה', en: 'Start date', ru: 'Дата начала', tl: 'Petsa ng simula', ml: 'ആരംഭ തീയതി' },
+  endDate: { he: 'תאריך סיום', en: 'End date', ru: 'Дата окончания', tl: 'Petsa ng pagtatapos', ml: 'അവസാന തീയതി' },
+  s3note: {
+    he: 'או עד חזרת העובד/ת הקבוע/ה — המוקדם מביניהם. ההעסקה כפופה לכך שהעובד/ת הקבוע/ה יצא/תצא לחו״ל לתקופה של 21–90 ימים.',
+    en: 'Or until the return of the regular worker — whichever is earlier. Employment is conditional upon the regular worker travelling abroad for a period of 21–90 days.',
+    ru: 'Или до возвращения постоянного работника — в зависимости от того, что наступит раньше. Трудоустройство возможно при условии, что постоянный работник выезжает за границу на срок от 21 до 90 дней.',
+    tl: 'O hanggang sa pagbalik ng regular na manggagawa — alinman ang mas maaga. Ang trabaho ay nakasalalay sa pagbiyahe ng regular na manggagawa sa ibang bansa nang 21–90 araw.',
+    ml: 'അല്ലെങ്കിൽ സ്ഥിര തൊഴിലാളി തിരിച്ചെത്തുന്ന തീയതി വരെ — ആദ്യം വരുന്നത്. സ്ഥിര തൊഴിലാളി 21–90 ദിവസത്തേക്ക് വിദേശത്തേക്ക് പോകുന്നു എന്ന വ്യവസ്ഥയിൽ ഈ തൊഴിൽ നിലനിൽക്കുന്നു.'
+  },
+
+  /* wage */
+  s4: { he: 'סעיף 4 · שכר', en: 'Section 4 · Wages', ru: 'Раздел 4 · Заработная плата', tl: 'Seksyon 4 · Sahod', ml: 'വിഭാഗം 4 · വേതനം' },
+  dailyWage: { he: 'שכר יומי', en: 'Daily wage', ru: 'Дневная оплата', tl: 'Pang-araw na sahod', ml: 'ദിന വേതനം' },
+  food: { he: 'מזון', en: 'Food', ru: 'Питание', tl: 'Pagkain', ml: 'ഭക്ഷണം' },
+  foodIncluded: { he: 'השכר כולל מזון', en: 'Wage includes food', ru: 'Оплата включает питание', tl: 'Kasama ang pagkain sa sahod', ml: 'വേതനത്തിൽ ഭക്ഷണം ഉൾപ്പെടുന്നു' },
+  foodNotIncluded: { he: 'השכר אינו כולל מזון', en: 'Wage does not include food', ru: 'Оплата не включает питание', tl: 'Hindi kasama ang pagkain sa sahod', ml: 'വേതനത്തിൽ ഭക്ഷണം ഉൾപ്പെടുന്നില്ല' },
+  weeklyFood: { he: 'תקציב מזון שבועי', en: 'Weekly food budget', ru: 'Недельный бюджет на питание', tl: 'Lingguhang budget sa pagkain', ml: 'ആഴ്ചയിലെ ഭക്ഷണ ബജറ്റ്' },
+
+  /* payment */
+  s5: { he: 'סעיף 5 · אופן תשלום', en: 'Section 5 · Method of Payment', ru: 'Раздел 5 · Способ оплаты', tl: 'Seksyon 5 · Paraan ng Pagbabayad', ml: 'വിഭാഗം 5 · പേയ്മെന്റ് രീതി' },
+  payTiming: { he: 'מועד תשלום', en: 'Payment timing', ru: 'Сроки оплаты', tl: 'Iskedyul ng bayad', ml: 'പേയ്മെന്റ് സമയം' },
+  payAtEnd: { he: 'בסיום התקופה', en: 'At end of period', ru: 'В конце периода', tl: 'Sa katapusan ng panahon', ml: 'കാലയളവിന്റെ അവസാനം' },
+  payEvery: { he: 'כל X ימים', en: 'Every X days', ru: 'Каждые X дней', tl: 'Bawat X araw', ml: 'ഓരോ X ദിവസം' },
+  payMethod: { he: 'אמצעי תשלום', en: 'Payment method', ru: 'Метод оплаты', tl: 'Paraan ng pagbabayad', ml: 'പേയ്മെന്റ് രീതി' },
+  bankTransfer: { he: 'העברה בנקאית', en: 'Bank transfer', ru: 'Банковский перевод', tl: 'Bank transfer', ml: 'ബാങ്ക് ട്രാൻസ്ഫർ' },
+  check: { he: 'צ׳ק', en: 'Check', ru: 'Чек', tl: 'Tseke', ml: 'ചെക്ക്' },
+  cash: { he: 'מזומן', en: 'Cash', ru: 'Наличные', tl: 'Cash', ml: 'പണം' },
+  s5sign: {
+    he: 'העובד/ת יחתום/תחתום בעת קבלת התשלום על אישור קבלת שכר ועל הצהרת היעדר תביעות.',
+    en: 'Upon receipt of payment, the worker shall sign a wage receipt confirmation and a no-claims declaration.',
+    ru: 'При получении оплаты работник подписывает подтверждение получения заработной платы и декларацию об отсутствии претензий.',
+    tl: 'Sa pagtanggap ng bayad, lalagdaan ng manggagawa ang resibo ng sahod at ang deklarasyon ng walang reklamo.',
+    ml: 'പേയ്മെന്റ് ലഭിക്കുമ്പോൾ, വേതന രസീത്, അവകാശവാദ-മുക്ത പ്രഖ്യാപനം എന്നിവയിൽ തൊഴിലാളി ഒപ്പിടും.'
+  },
+
+  /* duties */
+  s6: { he: 'סעיף 6 · תפקידים ואחריות', en: 'Section 6 · Duties and Responsibilities', ru: 'Раздел 6 · Обязанности и ответственность', tl: 'Seksyon 6 · Mga Tungkulin at Responsibilidad', ml: 'വിഭാഗം 6 · ചുമതലകളും ഉത്തരവാദിത്വങ്ങളും' },
+  d_bathing: { he: 'סיוע ברחצה והיגיינה', en: 'Bathing & hygiene assistance', ru: 'Помощь при купании и гигиене', tl: 'Tulong sa pagligo at kalinisan', ml: 'കുളിയ്ക്കലും ശുചിത്വ സഹായവും' },
+  d_dressing: { he: 'סיוע בהלבשה', en: 'Dressing assistance', ru: 'Помощь при одевании', tl: 'Tulong sa pagbibihis', ml: 'വസ്ത്രധാരണ സഹായം' },
+  d_feeding: { he: 'האכלה והכנת מזון למטופל', en: 'Feeding and meal preparation', ru: 'Кормление и приготовление еды', tl: 'Pagpapakain at paghahanda ng pagkain', ml: 'ഭക്ഷണം നൽകലും ഭക്ഷണം തയ്യാറാക്കലും' },
+  d_mobility: { he: 'סיוע בניידות והעברות', en: 'Mobility and transfer assistance', ru: 'Помощь в передвижении и перемещении', tl: 'Tulong sa pagkilos at paglilipat', ml: 'ചലനത്തിലും മാറ്റുന്നതിലും സഹായം' },
+  d_supervision: { he: 'השגחה רציפה על המטופל', en: 'Continuous patient supervision', ru: 'Постоянное наблюдение за пациентом', tl: 'Tuloy-tuloy na pagbabantay sa pasyente', ml: 'രോഗിയ്ക്കുള്ള തുടർച്ചയായ മേൽനോട്ടം' },
+  d_meds: { he: 'מתן תרופות לפי הנחיות', en: 'Administering medication per instructions', ru: 'Выдача лекарств согласно инструкциям', tl: 'Pagbibigay ng gamot ayon sa tagubilin', ml: 'നിർദേശമനുസരിച്ച് മരുന്ന് നൽകൽ' },
+  d_escort: { he: 'ליווי לבדיקות ולרופאים', en: 'Accompanying to medical appointments', ru: 'Сопровождение на медицинские приёмы', tl: 'Pagsama sa mga medikal na pagsusuri', ml: 'വൈദ്യ പരിശോധനകൾക്ക് അനുഗമിക്കുക' },
+  d_cleaning: { he: 'ניקיון וסדר בסביבת המטופל', en: 'Cleaning and order in patient\u2019s area', ru: 'Уборка и порядок в помещении пациента', tl: 'Paglilinis at pag-aayos sa paligid ng pasyente', ml: 'രോഗിയുടെ ഇടത്ത് വൃത്തിയും ക്രമവും' },
+  d_laundry: { he: 'כביסה', en: 'Laundry', ru: 'Стирка', tl: 'Paglalaba', ml: 'അലക്കൽ' },
+  d_report: { he: 'דיווח למשפחה על מצב המטופל', en: 'Reporting to family on patient status', ru: 'Сообщать семье о состоянии пациента', tl: 'Pag-uulat sa pamilya ukol sa pasyente', ml: 'കുടുംബത്തോട് രോഗിയുടെ അവസ്ഥ അറിയിക്കൽ' },
+  d_extra: { he: 'מטלות נוספות', en: 'Additional duties', ru: 'Дополнительные обязанности', tl: 'Karagdagang gawain', ml: 'അധിക ചുമതലകൾ' },
+
+  /* critical rules */
+  s6b: { he: 'סעיף 6ב · כללים קריטיים (אחריות והשגחה)', en: 'Section 6b · Critical Rules (Responsibility & Supervision)', ru: 'Раздел 6б · Критические правила (ответственность и надзор)', tl: 'Seksyon 6b · Mahahalagang Patakaran', ml: 'വിഭാഗം 6b · നിർണായക നിയമങ്ങൾ' },
+  cr_alone: {
+    he: 'אסור להשאיר את המטופל/ת לבד בשום מקרה, אלא אם ניתן אישור מפורש מהמשפחה או סודר מחליף/השגחה. הפרת סעיף זה תיחשב כהפרה יסודית של ההסכם.',
+    en: 'Under no circumstances may the patient be left alone, unless explicit approval has been given by the family or a substitute supervisor has been arranged. Violation of this clause shall be deemed a fundamental breach of the agreement.',
+    ru: 'Ни при каких обстоятельствах нельзя оставлять пациента одного, если только семья не дала прямого разрешения или не организован заместитель/надзиратель. Нарушение данного пункта считается существенным нарушением договора.',
+    tl: 'Hindi maaaring iwanang mag-isa ang pasyente sa anumang kalagayan, maliban kung mayroong tahasang pahintulot mula sa pamilya o nakatakdang kapalit na tagabantay. Ang paglabag dito ay itinuturing na seryosong paglabag sa kasunduan.',
+    ml: 'കുടുംബത്തിൽ നിന്ന് വ്യക്തമായ അനുമതി ലഭിക്കുകയോ പകരക്കാരൻ/മേൽനോട്ടക്കാരൻ ഒരുക്കുകയോ ചെയ്യാത്ത പക്ഷം, യാതൊരു സാഹചര്യത്തിലും രോഗിയെ തനിച്ചാക്കാൻ പാടില്ല. ഈ വ്യവസ്ഥയുടെ ലംഘനം കരാറിന്റെ അടിസ്ഥാന ലംഘനമായി കണക്കാക്കും.'
+  },
+  cr_visitors: {
+    he: 'אסור להכניס אנשים לבית ללא אישור מראש מהמשפחה. יש לשמור על פרטיות המטופל/ת.',
+    en: 'No persons may be brought into the home without prior approval from the family. The patient\u2019s privacy must be protected at all times.',
+    ru: 'Запрещается приводить людей в дом без предварительного разрешения семьи. Конфиденциальность пациента должна быть обеспечена всегда.',
+    tl: 'Bawal magpasok ng tao sa bahay nang walang paunang pahintulot ng pamilya. Dapat panatilihin ang pribadong buhay ng pasyente.',
+    ml: 'കുടുംബത്തിന്റെ മുൻകൂർ അനുമതിയില്ലാതെ വീട്ടിലേക്ക് ആളുകളെ കൊണ്ടുവരാൻ പാടില്ല. രോഗിയുടെ സ്വകാര്യത എല്ലായ്പോഴും സംരക്ഷിക്കണം.'
+  },
+  cr_leave: {
+    he: 'כל יציאה מהבית מחייבת תיאום מראש. אין לעזוב את המטופל/ת ללא השגחה מאושרת.',
+    en: 'Any departure from the home requires prior coordination. The patient must not be left without approved supervision.',
+    ru: 'Любой выход из дома требует предварительного согласования. Пациента нельзя оставлять без одобренного надзора.',
+    tl: 'Lahat ng paglabas ng bahay ay nangangailangan ng paunang pag-uusap. Hindi maaaring iwan ang pasyente nang walang aprubadong pagbabantay.',
+    ml: 'വീട്ടിൽ നിന്ന് പുറത്തേക്ക് പോകുന്നതിന് മുൻകൂർ അനുമതി ആവശ്യമാണ്. അംഗീകൃത മേൽനോട്ടമില്ലാതെ രോഗിയെ വിടാൻ പാടില്ല.'
+  },
+
+  /* general conditions */
+  s6e: { he: 'סעיף 6ה · תנאים כלליים', en: 'Section 6e · General Conditions', ru: 'Раздел 6е · Общие условия', tl: 'Seksyon 6e · Pangkalahatang mga Kondisyon', ml: 'വിഭാഗം 6e · പൊതു വ്യവസ്ഥകൾ' },
+  s6e_intro: { he: 'המעסיק/ה מתחייב/ת לספק:', en: 'The employer undertakes to provide:', ru: 'Работодатель обязуется предоставить:', tl: 'Ang tagapag-empleyo ay nangangako na magbigay ng:', ml: 'തൊഴിൽ ദാതാവ് നൽകുമെന്ന് ഉറപ്പുനൽകുന്നു:' },
+  s6e_housing: { he: 'מגורים הולמים', en: 'Suitable housing', ru: 'Подходящее жильё', tl: 'Angkop na tirahan', ml: 'അനുയോജ്യമായ വാസസ്ഥലം' },
+  s6e_food: { he: 'מזון (אם סוכם)', en: 'Food (if agreed)', ru: 'Питание (если согласовано)', tl: 'Pagkain (kung napag-usapan)', ml: 'ഭക്ഷണം (സമ്മതിച്ചിട്ടുണ്ടെങ്കിൽ)' },
+  s6e_insurance: { he: 'ביטוח רפואי תקף', en: 'Valid medical insurance', ru: 'Действующая медицинская страховка', tl: 'Aktibong medical insurance', ml: 'പ്രാബല്യത്തിലുള്ള മെഡിക്കൽ ഇൻഷുറൻസ്' },
+  s6e_bituach: { he: 'תשלום ביטוח לאומי עבור העובד/ת הזמני/ת', en: 'National Insurance payment for the temporary worker', ru: 'Выплаты в национальное страхование за временного работника', tl: 'Bayad sa National Insurance para sa pansamantalang manggagawa', ml: 'താൽക്കാലിക തൊഴിലാളിക്കായി ദേശീയ ഇൻഷുറൻസ് അടവ്' },
+
+  /* rest */
+  s7: { he: 'סעיף 7 · יום מנוחה', en: 'Section 7 · Rest Day', ru: 'Раздел 7 · День отдыха', tl: 'Seksyon 7 · Araw ng Pahinga', ml: 'വിഭാഗം 7 · വിശ്രമ ദിവസം' },
+  s7body: {
+    he: 'העובד/ת זכאי/ת ל־25 שעות מנוחה שבועית. התשלום עבור יום זה הוא שכר רגיל ללא תוספת.',
+    en: 'The worker is entitled to 25 hours of weekly rest. Payment for this day is the regular wage, with no supplement.',
+    ru: 'Работник имеет право на 25 часов еженедельного отдыха. Оплата за этот день — обычная заработная плата без надбавок.',
+    tl: 'Ang manggagawa ay may karapatan sa 25 oras na lingguhang pahinga. Ang bayad para sa araw na ito ay ang normal na sahod, walang dagdag.',
+    ml: 'തൊഴിലാളിക്ക് ആഴ്ചയിൽ 25 മണിക്കൂർ വിശ്രമത്തിന് അവകാശമുണ്ട്. ഈ ദിവസത്തെ വേതനം പതിവ് വേതനമാണ്, അധിക തുക ഇല്ല.'
+  },
+
+  /* rights */
+  s8: { he: 'סעיף 8 · זכויות העובד/ת', en: 'Section 8 · Worker\u2019s Rights', ru: 'Раздел 8 · Права работника', tl: 'Seksyon 8 · Mga Karapatan ng Manggagawa', ml: 'വിഭാഗം 8 · തൊഴിലാളിയുടെ അവകാശങ്ങൾ' },
+  ent_yes: { he: 'זכאי/ת ל:', en: 'Entitled to:', ru: 'Имеет право на:', tl: 'May karapatan sa:', ml: 'അവകാശമുള്ളവ:' },
+  ent_no: { he: 'אינו/ה זכאי/ת ל:', en: 'Not entitled to:', ru: 'Не имеет права на:', tl: 'Walang karapatan sa:', ml: 'അവകാശമില്ലാത്തവ:' },
+  ent_rest: { he: 'יום מנוחה שבועי', en: 'Weekly rest day', ru: 'Еженедельный день отдыха', tl: 'Lingguhang araw ng pahinga', ml: 'ആഴ്ചയിലെ വിശ്രമ ദിവസം' },
+  ent_pay: { he: 'תשלום שכר במועד', en: 'Wages paid on time', ru: 'Своевременная выплата заработной платы', tl: 'Sahod na binabayad sa tamang oras', ml: 'കൃത്യസമയത്ത് വേതനം' },
+  ent_running: { he: 'תנאים שוטפים, כולל בזמן אשפוז', en: 'Ongoing conditions, including during hospitalisation', ru: 'Текущие условия, включая период госпитализации', tl: 'Patuloy na mga kondisyon, kabilang sa panahon ng pag-ospital', ml: 'ആശുപത്രി കാലയളവ് ഉൾപ്പെടെ തുടരുന്ന വ്യവസ്ഥകൾ' },
+  ent_pension: { he: 'פנסיה', en: 'Pension', ru: 'Пенсия', tl: 'Pension', ml: 'പെൻഷൻ' },
+  ent_recreation: { he: 'דמי הבראה', en: 'Recreation pay (havra\u2019a)', ru: 'Оздоровительная выплата (хавраа)', tl: 'Recreation pay (havra\u2019a)', ml: 'വിശ്രമ വേതനം (havra\u2019a)' },
+  ent_severance: { he: 'פיצויי פיטורין', en: 'Severance pay', ru: 'Выходное пособие', tl: 'Severance pay', ml: 'സേവന അവസാന വേതനം' },
+
+  /* hospitalisation */
+  s9: { he: 'סעיף 9 · עבודה בזמן אשפוז', en: 'Section 9 · Work During Hospitalisation', ru: 'Раздел 9 · Работа во время госпитализации', tl: 'Seksyon 9 · Trabaho sa Panahon ng Pag-ospital', ml: 'വിഭാഗം 9 · ആശുപത്രി കാലയളവിലെ ജോലി' },
+  s9body: {
+    he: 'העובד/ת ימשיך/תמשיך בעבודתו/ה בהתאם לצרכי המטופל/ת והנחיות המשפחה.',
+    en: 'The worker shall continue duties according to the patient\u2019s needs and the family\u2019s instructions.',
+    ru: 'Работник продолжает выполнение обязанностей в соответствии с потребностями пациента и указаниями семьи.',
+    tl: 'Ipagpapatuloy ng manggagawa ang mga tungkulin ayon sa pangangailangan ng pasyente at sa tagubilin ng pamilya.',
+    ml: 'രോഗിയുടെ ആവശ്യങ്ങൾക്കും കുടുംബത്തിന്റെ നിർദ്ദേശങ്ങൾക്കും അനുസരിച്ച് തൊഴിലാളി ജോലി തുടരും.'
+  },
+
+  /* national insurance */
+  s10: { he: 'סעיף 10 · ביטוח לאומי', en: 'Section 10 · National Insurance', ru: 'Раздел 10 · Национальное страхование', tl: 'Seksyon 10 · National Insurance', ml: 'വിഭാഗം 10 · ദേശീയ ഇൻഷുറൻസ്' },
+  s10body: {
+    he: 'המעסיק/ה מתחייב/ת לשלם דמי ביטוח לאומי, גם במקרה של עובד/ת שאינו/ה חוקי/ת.',
+    en: 'The employer undertakes to pay National Insurance contributions, including in the case of a worker who is not legally documented.',
+    ru: 'Работодатель обязуется уплачивать взносы в Национальное страхование, в том числе в случае работника без законного статуса.',
+    tl: 'Ang tagapag-empleyo ay nangangako na magbayad ng National Insurance, kahit na sa kaso ng manggagawang walang ligal na dokumento.',
+    ml: 'നിയമപരമായ രേഖകളില്ലാത്ത തൊഴിലാളിയുടെ കാര്യത്തിൽ പോലും തൊഴിൽ ദാതാവ് ദേശീയ ഇൻഷുറൻസ് അടവ് നൽകുമെന്ന് ഉറപ്പുനൽകുന്നു.'
+  },
+
+  /* termination */
+  s13: { he: 'סעיף 13 · סיום העסקה', en: 'Section 13 · Termination', ru: 'Раздел 13 · Прекращение трудоустройства', tl: 'Seksyon 13 · Pagtatapos ng Trabaho', ml: 'വിഭാഗം 13 · തൊഴിൽ അവസാനിപ്പിക്കൽ' },
+  s13body: {
+    he: 'ההעסקה תסתיים עם חזרת העובד/ת הקבוע/ה מחו״ל או בתום תקופת ההסכם — המוקדם מביניהם.',
+    en: 'Employment shall end upon the return of the regular worker from abroad, or at the end of the agreement period — whichever is earlier.',
+    ru: 'Трудоустройство прекращается с возвращением постоянного работника из-за границы или по окончании срока договора — что наступит раньше.',
+    tl: 'Magtatapos ang trabaho sa pagbalik ng regular na manggagawa mula sa ibang bansa, o sa pagtatapos ng panahon ng kasunduan — alinman ang mas maaga.',
+    ml: 'സ്ഥിര തൊഴിലാളി വിദേശത്തു നിന്ന് മടങ്ങിയെത്തുമ്പോൾ അല്ലെങ്കിൽ കരാർ കാലയളവ് അവസാനിക്കുമ്പോൾ — ആദ്യം വരുന്നത് — തൊഴിൽ അവസാനിക്കും.'
+  },
+
+  /* declaration */
+  s14: { he: 'סעיף 14 · הצהרות', en: 'Section 14 · Declarations', ru: 'Раздел 14 · Заявления', tl: 'Seksyon 14 · Mga Pahayag', ml: 'വിഭാഗം 14 · പ്രഖ്യാപനങ്ങൾ' },
+  s14body: {
+    he: 'העובד/ת מצהיר/ה כי תנאי ההעסקה הוסברו לו/ה במלואם וכי הסכים/ה לשכר ולתנאים האמורים. הצדדים חותמים על הסכם זה בהסכמה מלאה ומתוך כבוד הדדי.',
+    en: 'The worker declares that the employment terms were fully explained and that the worker has agreed to the wages and conditions stated above. The parties sign this agreement with full consent and mutual respect.',
+    ru: 'Работник заявляет, что условия трудоустройства были полностью разъяснены, и что он/она согласен/на с указанной заработной платой и условиями. Стороны подписывают настоящий договор с полным согласием и взаимным уважением.',
+    tl: 'Ipinapahayag ng manggagawa na ang mga kondisyon ng trabaho ay ganap na ipinaliwanag at sumasang-ayon siya sa sahod at mga kondisyon. Nilalagdaan ng mga partido ang kasunduang ito nang may ganap na pagsang-ayon at paggalang sa isa\u2019t isa.',
+    ml: 'തൊഴിലിന്റെ വ്യവസ്ഥകൾ പൂർണ്ണമായി വിശദീകരിച്ചതായും, മേൽപ്പറഞ്ഞ വേതനത്തിനും വ്യവസ്ഥകൾക്കും താൻ സമ്മതിച്ചതായും തൊഴിലാളി പ്രഖ്യാപിക്കുന്നു. പൂർണ്ണ സമ്മതത്തോടെയും പരസ്പര ബഹുമാനത്തോടെയും കക്ഷികൾ ഈ കരാറിൽ ഒപ്പിടുന്നു.'
+  },
+
+  s15notes: { he: 'סעיף 15 · הערות מיוחדות', en: 'Section 15 · Special Notes', ru: 'Раздел 15 · Особые примечания', tl: 'Seksyon 15 · Mga Espesyal na Tala', ml: 'വിഭാഗം 15 · പ്രത്യേക കുറിപ്പുകൾ' },
+
+  /* signatures */
+  sigEmployer: { he: 'חתימת המעסיק/ה', en: 'Employer\u2019s signature', ru: 'Подпись работодателя', tl: 'Lagda ng tagapag-empleyo', ml: 'തൊഴിൽ ദാതാവിന്റെ ഒപ്പ്' },
+  sigWorker: { he: 'חתימת העובד/ת', en: 'Worker\u2019s signature', ru: 'Подпись работника', tl: 'Lagda ng manggagawa', ml: 'തൊഴിലാളിയുടെ ഒപ്പ്' },
+  sigWitness: { he: 'חתימת עד/מתרגם', en: 'Witness / Translator signature', ru: 'Подпись свидетеля / переводчика', tl: 'Lagda ng saksi / tagapagsalin', ml: 'സാക്ഷി / പരിഭാഷകൻ ഒപ്പ്' },
+
+  /* receipt */
+  receiptTitle: {
+    he: 'אישור קבלת שכר והצהרת היעדר תביעות',
+    en: 'Wage Receipt Confirmation and No-Claims Declaration',
+    ru: 'Подтверждение получения заработной платы и заявление об отсутствии претензий',
+    tl: 'Resibo ng Sahod at Pahayag na Walang Reklamo',
+    ml: 'വേതന രസീതും അവകാശവാദ-മുക്ത പ്രഖ്യാപനവും'
+  },
+  receiptIntro: {
+    he: 'מסמך זה מתעד את תשלום השכר ואת ההבנות בין הצדדים, בצורה מסודרת, שקופה ומכבדת.',
+    en: 'This document records the wage payment and the understandings between the parties in an orderly, transparent and respectful manner.',
+    ru: 'Настоящий документ фиксирует выплату заработной платы и достигнутые договорённости между сторонами в упорядоченной, прозрачной и уважительной форме.',
+    tl: 'Ang dokumentong ito ay nagtatala ng pagbabayad ng sahod at ng pagkakaunawaan ng mga partido sa maayos, transparent at magalang na paraan.',
+    ml: 'ഈ പ്രമാണം വേതന പേയ്മെന്റും കക്ഷികൾക്കിടയിലെ ധാരണകളും ക്രമമായും സുതാര്യമായും മാന്യമായും രേഖപ്പെടുത്തുന്നു.'
+  },
+  amountPaid: { he: 'סכום ששולם בפועל', en: 'Amount actually paid', ru: 'Фактически выплаченная сумма', tl: 'Halagang aktwal na binayaran', ml: 'യഥാർത്ഥത്തിൽ നൽകിയ തുക' },
+  forPeriod: { he: 'עבור התקופה', en: 'For the period', ru: 'За период', tl: 'Para sa panahon', ml: 'കാലയളവിലേക്ക്' },
+  daysWorked: { he: 'מספר ימי עבודה', en: 'Days worked', ru: 'Отработано дней', tl: 'Bilang ng araw na nagtrabaho', ml: 'ജോലി ചെയ്ത ദിവസങ്ങൾ' },
+  paymentDate: { he: 'מועד התשלום', en: 'Payment date', ru: 'Дата оплаты', tl: 'Petsa ng pagbabayad', ml: 'പേയ്മെന്റ് തീയതി' },
+  workerDecl: { he: 'הצהרת העובד/ת', en: 'Worker\u2019s Declaration', ru: 'Заявление работника', tl: 'Pahayag ng Manggagawa', ml: 'തൊഴിലാളിയുടെ പ്രഖ്യാപനം' },
+  decl1: {
+    he: 'קיבלתי את מלוא השכר וכל התשלומים המגיעים לי בגין תקופת העבודה שלעיל, לשביעות רצוני המלאה.',
+    en: 'I have received the full wages and all payments due to me for the above period of employment, to my complete satisfaction.',
+    ru: 'Я получил/получила полную заработную плату и все причитающиеся мне выплаты за указанный период работы, к моему полному удовлетворению.',
+    tl: 'Natanggap ko ang buong sahod at lahat ng nararapat sa akin sa nasabing panahon ng trabaho, sa aking ganap na kasiyahan.',
+    ml: 'മേൽപ്പറഞ്ഞ ജോലി കാലയളവിലെ പൂർണ്ണ വേതനവും അർഹതപ്പെട്ട എല്ലാ പേയ്മെന്റുകളും എനിക്ക് സംപൂർണ്ണ സംതൃപ്തിയോടെ ലഭിച്ചു.'
+  },
+  decl2: {
+    he: 'אין לי ולא יהיו לי כל טענות, דרישות או תביעות נוספות כלפי המעסיק/ה בקשר לתקופת עבודה זו.',
+    en: 'I have no, and shall have no, further claims, demands or lawsuits against the employer regarding this period of employment.',
+    ru: 'У меня нет и не будет никаких претензий, требований или исков к работодателю, связанных с данным периодом работы.',
+    tl: 'Wala at wala akong magiging anumang reklamo, hinihingi o demanda laban sa tagapag-empleyo kaugnay ng panahon ng trabahong ito.',
+    ml: 'ഈ ജോലി കാലയളവുമായി ബന്ധപ്പെട്ട് തൊഴിൽ ദാതാവിനെതിരെ എനിക്ക് ഒരു അവകാശവാദമോ, ആവശ്യമോ, കേസോ ഇല്ല, ഉണ്ടാകില്ല.'
+  },
+  decl3: {
+    he: 'תנאי העבודה, לרבות השכר, המנוחה ותנאי ההעסקה, היו ידועים לי מראש והוסכמו עמי.',
+    en: 'The terms of employment, including wages, rest and conditions, were known to me in advance and agreed upon.',
+    ru: 'Условия работы, включая заработную плату, отдых и условия трудоустройства, были мне заранее известны и согласованы.',
+    tl: 'Ang mga kondisyon ng trabaho, kasama ang sahod, pahinga at iba pa, ay nalalaman ko nang maaga at sumang-ayon ako.',
+    ml: 'വേതനം, വിശ്രമം, തൊഴിൽ വ്യവസ്ഥകൾ ഉൾപ്പെടെയുള്ള തൊഴിൽ വ്യവസ്ഥകൾ എനിക്ക് മുൻകൂട്ടി അറിയാമായിരുന്നു, സമ്മതിച്ചതുമാണ്.'
+  },
+  decl4: {
+    he: 'ידוע לי כי מדובר בהעסקה זמנית כמחליף/ה ואיני זכאי/ת לזכויות סוציאליות (פנסיה, הבראה, פיצויים) בגין תקופה זו.',
+    en: 'I understand that this is temporary replacement employment and that I am not entitled to social benefits (pension, recreation, severance) for this period.',
+    ru: 'Я понимаю, что это временное замещающее трудоустройство, и что я не имею права на социальные льготы (пенсию, оздоровительные выплаты, выходное пособие) за этот период.',
+    tl: 'Naiintindihan ko na ito ay pansamantalang trabaho bilang kapalit at wala akong karapatan sa mga social benefits (pension, recreation, severance) para sa panahong ito.',
+    ml: 'ഇത് താൽക്കാലിക പകരക്കാർ തൊഴിലാണെന്നും, ഈ കാലയളവിലേക്ക് സാമൂഹിക ആനുകൂല്യങ്ങൾക്ക് (പെൻഷൻ, വിശ്രമം, സേവന അവസാന വേതനം) എനിക്ക് അവകാശമില്ലെന്നും ഞാൻ മനസ്സിലാക്കുന്നു.'
+  },
+  decl5: {
+    he: 'אני מאשר/ת כי לא עבדתי מעבר לתקופה שצוינה לעיל.',
+    en: 'I confirm that I did not work beyond the period stated above.',
+    ru: 'Я подтверждаю, что не работал/а сверх указанного выше периода.',
+    tl: 'Pinatototohanan ko na hindi ako nagtrabaho lampas sa nasabing panahon.',
+    ml: 'മേൽപ്പറഞ്ഞ കാലയളവിന് അപ്പുറം ഞാൻ ജോലി ചെയ്തിട്ടില്ലെന്ന് ഞാൻ സ്ഥിരീകരിക്കുന്നു.'
+  },
+  declHeader: {
+    he: 'אני מצהיר/ה ומאשר/ת כי:',
+    en: 'I declare and confirm that:',
+    ru: 'Я заявляю и подтверждаю, что:',
+    tl: 'Ipinapahayag at kinukumpirma ko na:',
+    ml: 'ഞാൻ പ്രഖ്യാപിക്കുകയും സ്ഥിരീകരിക്കുകയും ചെയ്യുന്നു:'
+  },
+  receiptUnderstand: {
+    he: 'האישור נחתם לאחר שהוסבר לי תוכנו ואני מבין/ה את משמעותו.',
+    en: 'This receipt is signed after its content has been explained to me and I understand its meaning.',
+    ru: 'Настоящее подтверждение подписано после того, как мне разъяснено его содержание, и я понимаю его значение.',
+    tl: 'Nilagdaan ang resibong ito matapos ipaliwanag ang nilalaman at naiintindihan ko ang kahulugan nito.',
+    ml: 'ഇതിന്റെ ഉള്ളടക്കം എനിക്ക് വിശദീകരിച്ച ശേഷവും അർത്ഥം ഞാൻ മനസ്സിലാക്കിയ ശേഷവുമാണ് ഈ രസീത് ഒപ്പിട്ടത്.'
+  },
+
+  /* footer & misc */
+  pageOf: { he: 'עמוד {n} מתוך {m}', en: 'Page {n} of {m}', ru: 'Стр. {n} из {m}', tl: 'Pahina {n} ng {m}', ml: 'പേജ് {n} / {m}' },
+  generated: { he: 'הופק ע״י Hub2Care', en: 'Generated by Hub2Care', ru: 'Создано Hub2Care', tl: 'Nilikha ng Hub2Care', ml: 'Hub2Care സൃഷ്ടിച്ചത്' },
+  notSpecified: { he: '—', en: '—', ru: '—', tl: '—', ml: '—' }
+};
+
+function tr(key, lang) {
+  const e = T[key];
+  if (!e) return key;
+  return e[lang] || e.he || key;
+}
+
+/* ─── State ──────────────────────────────────────────────────── */
+const STORAGE_KEY = 'crmHub2Care_v1';
+
+const DEFAULT_STATE = {
+  workerLang: 'en',
+  employer: { name: '', id: '', address: '', phone: '' },
+  worker: { name: '', passport: '', country: '', phone: '' },
+  contract: {
+    startDate: '',
+    endDate: '',
+    dailyWage: '',
+    foodIncluded: 'no',
+    weeklyFood: '',
+    paymentTiming: 'end',
+    paymentEveryDays: '',
+    paymentMethod: 'transfer',
+    duties: {
+      bathing: true, dressing: true, feeding: true, mobility: true,
+      supervision: true, meds: false, escort: false,
+      cleaning: true, laundry: true, report: true
+    },
+    customDuties: '',
+    notes: ''
+  },
+  payments: [],
+  checklist: {},
+  notes: []
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('שמירה נכשלה — האחסון מלא');
+  }
+}
+
+/* ─── Utils ──────────────────────────────────────────────────── */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function formatDateHe(iso) {
+  if (!iso) return '';
+  try {
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  } catch { return iso; }
+}
+
+function formatDateLatin(iso) {
+  if (!iso) return '';
+  try {
+    const [y, m, d] = iso.split('-');
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${parseInt(d,10)} ${months[parseInt(m,10)-1]} ${y}`;
+  } catch { return iso; }
+}
+
+function formatMoney(n) {
+  const num = parseFloat(n);
+  if (isNaN(num)) return '—';
+  return num.toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function daysBetween(startIso, endIso) {
+  if (!startIso || !endIso) return null;
+  const s = new Date(startIso);
+  const e = new Date(endIso);
+  if (isNaN(s) || isNaN(e)) return null;
+  const ms = e - s;
+  return Math.max(0, Math.round(ms / 86400000)) + 1;
+}
+
+function uid() {
+  return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function showLoading(text) {
+  $('#loadingText').textContent = text || 'מכין PDF…';
+  $('#loadingOverlay').classList.add('show');
+}
+function hideLoading() {
+  $('#loadingOverlay').classList.remove('show');
+}
+
+/* ─── Routing ────────────────────────────────────────────────── */
+let currentScreen = 'home';
+const SCREENS = {};
+
+function navigate(screen, params) {
+  if (!SCREENS[screen]) return;
+  currentScreen = screen;
+  // update nav active
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.screen === screen));
+  // header
+  const hdr = $('#appHeader');
+  hdr.classList.remove('with-back');
+  $('#headerExtra').innerHTML = '';
+  // render
+  SCREENS[screen](params || {});
+  window.scrollTo(0, 0);
+}
+
+/* ─── Screens (defined below) ────────────────────────────────── */
+/* (intentional placeholder — screen renderers are loaded next) */
+
+/* ─── Init ───────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  $$('.nav-btn').forEach(b => {
+    b.addEventListener('click', () => navigate(b.dataset.screen));
+  });
+  navigate('home');
+});
+</script>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   SCREENS — rendered into #appMain
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── HOME ───────────────────────────────────────────────────── */
+SCREENS.home = function() {
+  const e = state.employer, w = state.worker, c = state.contract;
+  const setupDone = e.name && w.name;
+  const days = daysBetween(c.startDate, c.endDate);
+  const totalEst = (parseFloat(c.dailyWage) || 0) * (days || 0);
+  const paid = state.payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+  const paymentCount = state.payments.length;
+  const noteCount = state.notes.length;
+  const checklistDone = Object.values(state.checklist).filter(Boolean).length;
+
+  let statusBlock;
+  if (setupDone) {
+    statusBlock = `
+      <div class="hero-status">
+        <span class="dot"></span>
+        <div>
+          <strong>${escapeHtml(w.name)}</strong> · ${escapeHtml(e.name)}
+          ${days ? ` · ${days} ימים` : ''}
+        </div>
+      </div>`;
+  } else {
+    statusBlock = `
+      <div class="hero-status empty">
+        <span class="dot"></span>
+        <div>טרם הוזנו פרטי המעסיק והעובד — התחילו מהגדרת הצדדים.</div>
+      </div>`;
+  }
+
+  $('#appMain').innerHTML = `
+    <section class="hero">
+      <div class="hero-eyebrow">מנהל עובד מחליף</div>
+      <h1 class="hero-title">העסקה שקופה,<br>הוגנת ובהירה.</h1>
+      <p class="hero-sub">מערכת מסייעת להעסקת מטפל זר זמני בישראל — חוזה, תשלומים, כללים ואישורים, כולם במקום אחד ומותאמים לשפת העובד.</p>
+      ${statusBlock}
+    </section>
+
+    <div class="section-label">פעולות עיקריות</div>
+    <div class="tile-grid">
+      <button class="tile" onclick="navigate('parties')">
+        <div class="tile-icon">⚇</div>
+        <div class="tile-title">צדדים לחוזה</div>
+        <div class="tile-desc">מעסיק/ה ועובד/ת מחליף/ה</div>
+        ${setupDone ? '<span class="tile-badge">✓</span>' : ''}
+      </button>
+      <button class="tile" onclick="navigate('contract')">
+        <div class="tile-icon gold">⎙</div>
+        <div class="tile-title">הסכם העסקה</div>
+        <div class="tile-desc">מילוי, צפייה והפקת PDF</div>
+      </button>
+      <button class="tile" onclick="navigate('payments')">
+        <div class="tile-icon">₪</div>
+        <div class="tile-title">תשלומים</div>
+        <div class="tile-desc">מעקב והפקת אישור קבלה</div>
+        ${paymentCount ? `<span class="tile-badge">${paymentCount}</span>` : ''}
+      </button>
+      <button class="tile" onclick="navigate('rules')">
+        <div class="tile-icon warn">⚠</div>
+        <div class="tile-title">כללים קריטיים</div>
+        <div class="tile-desc">מה אסור בשום מקרה</div>
+      </button>
+    </div>
+
+    <div class="section-label">ארגון ותחזוקה</div>
+    <div class="tile-grid">
+      <button class="tile tile-wide" onclick="navigate('checklist')">
+        <div class="tile-icon">☑</div>
+        <div class="tile-content">
+          <div class="tile-title">צ'קליסט להעסקה</div>
+          <div class="tile-desc">${checklistDone ? checklistDone + ' פריטים סומנו' : 'מוודא שלא שכחתם דבר'}</div>
+        </div>
+        <div class="tile-arrow">‹</div>
+      </button>
+      <button class="tile tile-wide" onclick="navigate('notes')">
+        <div class="tile-icon">✎</div>
+        <div class="tile-content">
+          <div class="tile-title">הערות ומשימות</div>
+          <div class="tile-desc">${noteCount ? noteCount + ' הערות' : 'תיעוד אישי לאורך התקופה'}</div>
+        </div>
+        <div class="tile-arrow">‹</div>
+      </button>
+      <button class="tile tile-wide" onclick="navigate('settings')">
+        <div class="tile-icon">⚙</div>
+        <div class="tile-content">
+          <div class="tile-title">שפת העובד והגדרות</div>
+          <div class="tile-desc">${LANGS[state.workerLang]?.native || 'בחירת שפה'} · עברית היא הגרסה המחייבת</div>
+        </div>
+        <div class="tile-arrow">‹</div>
+      </button>
+    </div>
+
+    ${setupDone && (paid > 0 || totalEst > 0) ? `
+    <div class="section-label">סטטוס פיננסי</div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-label">שכר יומי</div>
+        <div class="stat-value">${c.dailyWage ? '₪' + formatMoney(c.dailyWage) : '—'}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">סה״כ צפוי</div>
+        <div class="stat-value">${totalEst ? '₪' + formatMoney(totalEst) : '—'}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">שולם בפועל</div>
+        <div class="stat-value accent">₪${formatMoney(paid)}</div>
+      </div>
+    </div>` : ''}
+  `;
+};
+
+/* ─── PARTIES (Setup) ────────────────────────────────────────── */
+SCREENS.parties = function() {
+  setHeader('פרטי הצדדים', true);
+  const e = state.employer, w = state.worker;
+
+  $('#appMain').innerHTML = `
+    <div class="card">
+      <div class="card-title">פרטי המעסיק/ה</div>
+      <div class="card-sub">המטופל/ת או נציג מטעם המשפחה. פרטים אלה יופיעו בהסכם ובאישורי התשלום.</div>
+      <div class="field"><label>שם מלא</label>
+        <input type="text" id="emp_name" value="${escapeHtml(e.name)}" placeholder="שם פרטי ושם משפחה"></div>
+      <div class="field"><label>מספר תעודת זהות</label>
+        <input type="text" inputmode="numeric" id="emp_id" value="${escapeHtml(e.id)}" placeholder="9 ספרות"></div>
+      <div class="field"><label>כתובת</label>
+        <input type="text" id="emp_address" value="${escapeHtml(e.address)}" placeholder="רחוב, מספר, עיר"></div>
+      <div class="field"><label>טלפון ליצירת קשר</label>
+        <input type="tel" id="emp_phone" value="${escapeHtml(e.phone)}" placeholder="050-0000000"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">פרטי העובד/ת המחליף/ה</div>
+      <div class="card-sub">העובד/ת הזמני/ת שמחליף/ה את העובד/ת הקבוע/ה בתקופת ההיעדרות.</div>
+      <div class="field"><label>שם מלא (כפי שמופיע בדרכון)</label>
+        <input type="text" id="wrk_name" value="${escapeHtml(w.name)}" placeholder="באותיות לטיניות אם רלוונטי"></div>
+      <div class="field"><label>מספר דרכון</label>
+        <input type="text" id="wrk_passport" value="${escapeHtml(w.passport)}" placeholder="מספר דרכון מלא"></div>
+      <div class="field"><label>ארץ מוצא</label>
+        <input type="text" id="wrk_country" value="${escapeHtml(w.country)}" placeholder="לדוגמה: הפיליפינים, הודו, נפאל"></div>
+      <div class="field"><label>טלפון ליצירת קשר</label>
+        <input type="tel" id="wrk_phone" value="${escapeHtml(w.phone)}" placeholder="טלפון של העובד/ת"></div>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="savePartiesAndBack()">שמירה וחזרה לבית</button>
+  `;
+};
+
+window.savePartiesAndBack = function() {
+  state.employer.name = $('#emp_name').value.trim();
+  state.employer.id = $('#emp_id').value.trim();
+  state.employer.address = $('#emp_address').value.trim();
+  state.employer.phone = $('#emp_phone').value.trim();
+  state.worker.name = $('#wrk_name').value.trim();
+  state.worker.passport = $('#wrk_passport').value.trim();
+  state.worker.country = $('#wrk_country').value.trim();
+  state.worker.phone = $('#wrk_phone').value.trim();
+  saveState();
+  toast('הפרטים נשמרו');
+  navigate('home');
+};
+
+/* ─── CONTRACT ───────────────────────────────────────────────── */
+SCREENS.contract = function() {
+  setHeader('הסכם העסקה', true);
+  const c = state.contract;
+  const dutyKeys = ['bathing','dressing','feeding','mobility','supervision','meds','escort','cleaning','laundry','report'];
+  const dutyLabels = {
+    bathing: 'סיוע ברחצה והיגיינה',
+    dressing: 'סיוע בהלבשה',
+    feeding: 'האכלה והכנת מזון',
+    mobility: 'סיוע בניידות והעברות',
+    supervision: 'השגחה רציפה על המטופל',
+    meds: 'מתן תרופות לפי הנחיות',
+    escort: 'ליווי לבדיקות ולרופאים',
+    cleaning: 'ניקיון וסדר בסביבת המטופל',
+    laundry: 'כביסה',
+    report: 'דיווח שוטף למשפחה'
+  };
+
+  const dutiesHtml = dutyKeys.map(k => `
+    <label class="opt">
+      <input type="checkbox" data-duty="${k}" ${c.duties[k] ? 'checked' : ''}>
+      <span>${dutyLabels[k]}</span>
+    </label>
+  `).join('');
+
+  const setupDone = state.employer.name && state.worker.name;
+
+  $('#appMain').innerHTML = `
+    ${!setupDone ? `
+    <div class="card" style="background: var(--warn-soft); border-color: rgba(139,43,43,0.2);">
+      <div class="card-title" style="color: var(--warn);">חסרים פרטי הצדדים</div>
+      <div class="card-sub">לפני יצירת ההסכם יש למלא את פרטי המעסיק והעובד.</div>
+      <button class="btn btn-primary btn-block" onclick="navigate('parties')">השלמת פרטי הצדדים</button>
+    </div>
+    ` : ''}
+
+    <div class="card">
+      <div class="card-title">תקופת ההעסקה</div>
+      <div class="card-sub">ההעסקה כפופה לכך שהעובד/ת הקבוע/ה יוצא/ת לחו״ל לתקופה של 21–90 ימים.</div>
+      <div class="field-row">
+        <div class="field"><label>מתאריך</label>
+          <input type="date" id="c_start" value="${escapeHtml(c.startDate)}"></div>
+        <div class="field"><label>עד תאריך</label>
+          <input type="date" id="c_end" value="${escapeHtml(c.endDate)}"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">שכר ומזון</div>
+      <div class="field"><label>שכר יומי (₪)</label>
+        <input type="number" inputmode="decimal" id="c_wage" value="${escapeHtml(c.dailyWage)}" placeholder="לדוגמה: 350">
+        <div class="hint">חישוב סה״כ צפוי יתעדכן אוטומטית במסך הבית.</div>
+      </div>
+      <div class="field"><label>מזון</label>
+        <div class="radio-group">
+          <label class="opt"><input type="radio" name="food" value="yes" ${c.foodIncluded === 'yes' ? 'checked' : ''}><span>השכר כולל מזון</span></label>
+          <label class="opt"><input type="radio" name="food" value="no" ${c.foodIncluded === 'no' ? 'checked' : ''}><span>השכר אינו כולל מזון</span></label>
+        </div>
+      </div>
+      <div class="field" id="weekly_food_wrap" style="display: ${c.foodIncluded === 'no' ? 'block' : 'none'}">
+        <label>תקציב מזון שבועי (₪)</label>
+        <input type="number" inputmode="decimal" id="c_food" value="${escapeHtml(c.weeklyFood)}" placeholder="אופציונלי">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">אופן תשלום</div>
+      <div class="field"><label>מועד התשלום</label>
+        <div class="radio-group">
+          <label class="opt"><input type="radio" name="ptiming" value="end" ${c.paymentTiming === 'end' ? 'checked' : ''}><span>בסיום התקופה</span></label>
+          <label class="opt"><input type="radio" name="ptiming" value="every" ${c.paymentTiming === 'every' ? 'checked' : ''}><span>כל מספר ימים</span></label>
+        </div>
+      </div>
+      <div class="field" id="every_days_wrap" style="display: ${c.paymentTiming === 'every' ? 'block' : 'none'}">
+        <label>כל כמה ימים</label>
+        <input type="number" inputmode="numeric" id="c_every" value="${escapeHtml(c.paymentEveryDays)}" placeholder="לדוגמה: 7">
+      </div>
+      <div class="field"><label>אמצעי תשלום</label>
+        <div class="radio-group inline">
+          <label class="opt"><input type="radio" name="pmethod" value="transfer" ${c.paymentMethod === 'transfer' ? 'checked' : ''}><span>העברה</span></label>
+          <label class="opt"><input type="radio" name="pmethod" value="check" ${c.paymentMethod === 'check' ? 'checked' : ''}><span>צ׳ק</span></label>
+          <label class="opt"><input type="radio" name="pmethod" value="cash" ${c.paymentMethod === 'cash' ? 'checked' : ''}><span>מזומן</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">תפקידים ואחריות</div>
+      <div class="card-sub">סמנו את התפקידים הצפויים מהעובד/ת. תוכלו להוסיף משימות ייחודיות בהמשך.</div>
+      <div class="check-group">${dutiesHtml}</div>
+      <div class="field" style="margin-top: 14px"><label>מטלות ייחודיות נוספות</label>
+        <textarea id="c_custom" placeholder="לדוגמה: השקיית צמחים, האכלת חתול הבית, הבאת דואר…">${escapeHtml(c.customDuties)}</textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">הערות מיוחדות (סעיף 15)</div>
+      <div class="card-sub">תוספות אישיות שיופיעו במסמך — תאומים מיוחדים, מצבים רפואיים, רגישויות וכד׳.</div>
+      <div class="field"><textarea id="c_notes" placeholder="ניסוח חופשי…">${escapeHtml(c.notes)}</textarea></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="saveContractForm(false); toast('נשמר');">שמירת טיוטה</button>
+      <button class="btn btn-primary" onclick="generateContractPdf()">הפקת PDF להדפסה</button>
+    </div>
+  `;
+
+  // dynamic toggles
+  $$('input[name="food"]').forEach(r => r.addEventListener('change', e => {
+    $('#weekly_food_wrap').style.display = e.target.value === 'no' ? 'block' : 'none';
+  }));
+  $$('input[name="ptiming"]').forEach(r => r.addEventListener('change', e => {
+    $('#every_days_wrap').style.display = e.target.value === 'every' ? 'block' : 'none';
+  }));
+};
+
+window.saveContractForm = function(silent) {
+  const c = state.contract;
+  c.startDate = $('#c_start')?.value || '';
+  c.endDate = $('#c_end')?.value || '';
+  c.dailyWage = $('#c_wage')?.value || '';
+  c.foodIncluded = $$('input[name="food"]').find(r => r.checked)?.value || 'no';
+  c.weeklyFood = $('#c_food')?.value || '';
+  c.paymentTiming = $$('input[name="ptiming"]').find(r => r.checked)?.value || 'end';
+  c.paymentEveryDays = $('#c_every')?.value || '';
+  c.paymentMethod = $$('input[name="pmethod"]').find(r => r.checked)?.value || 'transfer';
+  $$('input[data-duty]').forEach(cb => { c.duties[cb.dataset.duty] = cb.checked; });
+  c.customDuties = $('#c_custom')?.value.trim() || '';
+  c.notes = $('#c_notes')?.value.trim() || '';
+  saveState();
+};
+
+/* ─── CHECKLIST ──────────────────────────────────────────────── */
+const CHECKLIST_ITEMS = [
+  { id: 'visa', text: 'בדקתי שלעובד/ת הקבוע/ה יש אינטר ויזה תקפה לפני יציאתו/ה לחו״ל' },
+  { id: 'duration', text: 'אישרתי שתקופת ההיעדרות היא בין 21 ל־90 ימים (תנאי להעסקת מחליף)' },
+  { id: 'agency', text: 'תיאמתי עם תאגיד מורשה אם העסקתי דורשת רישום חוקי' },
+  { id: 'parties', text: 'מילאתי את פרטי המעסיק והעובד בצורה מלאה ומדויקת' },
+  { id: 'contract_signed', text: 'הפקתי את ההסכם, החתמתי את שני הצדדים והעתק אצל העובד/ת' },
+  { id: 'translation', text: 'סיפקתי לעובד/ת עותק מההסכם בשפה שהוא/היא מבין/ה' },
+  { id: 'wage_clear', text: 'תיאמתי שכר יומי, מזון ואופן תשלום בצורה ברורה' },
+  { id: 'food_arrangement', text: 'הסדרתי את נושא המזון (כלול בשכר או תקציב נפרד)' },
+  { id: 'rest_day', text: 'הסברתי לעובד/ת על יום מנוחה שבועי של 25 שעות' },
+  { id: 'rules_explained', text: 'הסברתי את הכללים הקריטיים: לא להשאיר לבד, לא להכניס אנשים, לא לצאת ללא תיאום' },
+  { id: 'meds_explained', text: 'הסברתי את שגרת התרופות של המטופל/ת — מינונים, שעות והנחיות מיוחדות' },
+  { id: 'medical', text: 'הצגתי לעובד/ת את ההנחיות הרפואיות ומספרי טלפון לחירום' },
+  { id: 'insurance', text: 'הסדרתי ביטוח רפואי תקף לעובד/ת' },
+  { id: 'national_ins', text: 'אני מודע/ת לחובה לשלם דמי ביטוח לאומי עבור העובד/ת' },
+  { id: 'housing', text: 'דאגתי למגורים הולמים: מיטה, ארון, פרטיות, גישה לשירותים' },
+  { id: 'house_tour', text: 'ערכתי סיור בית עם העובד/ת — איפה דברים, איך מפעילים מכשירים' },
+  { id: 'contacts', text: 'מסרתי לעובד/ת רשימת אנשי קשר חשובים: בני משפחה, רופא, מד״א' },
+  { id: 'receipt_form', text: 'יש לי מודפסים טפסי אישור קבלת שכר לחתימה בכל תשלום' }
+];
+
+SCREENS.checklist = function() {
+  setHeader('צ׳קליסט להעסקה', true);
+  const items = CHECKLIST_ITEMS.map(it => `
+    <label class="check-item">
+      <input type="checkbox" data-cid="${it.id}" ${state.checklist[it.id] ? 'checked' : ''}>
+      <span class="check-item-text">${it.text}</span>
+    </label>
+  `).join('');
+
+  const done = Object.values(state.checklist).filter(Boolean).length;
+  const total = CHECKLIST_ITEMS.length;
+
+  $('#appMain').innerHTML = `
+    <div class="card">
+      <div class="card-title">בדיקה לפני התחלה</div>
+      <div class="card-sub">${done} מתוך ${total} פריטים סומנו. הצ׳קליסט מבוסס על דרישות החוק והנהוג בענף הסיעוד.</div>
+      <div>${items}</div>
+    </div>
+  `;
+  $$('input[data-cid]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.checklist[cb.dataset.cid] = cb.checked;
+      saveState();
+    });
+  });
+};
+
+/* ─── RULES ──────────────────────────────────────────────────── */
+SCREENS.rules = function() {
+  setHeader('כללים קריטיים', true);
+  $('#appMain').innerHTML = `
+    <div class="rule-banner">
+      <div class="rule-banner-title">⚠ הגדרת חובה</div>
+      <div class="rule-banner-text">הכללים הבאים הם תנאי יסוד להעסקה. הפרתם תיחשב הפרה יסודית של ההסכם. יש להסביר אותם לעובד/ת בשפה שהוא/היא מבין/ה לפני תחילת העבודה.</div>
+    </div>
+
+    <div class="rule-card critical">
+      <div class="rule-num">1</div>
+      <div class="rule-content">
+        <div class="rule-title">אסור להשאיר את המטופל/ת לבד</div>
+        <div class="rule-text">בשום מקרה ובשום נסיבות, אלא אם ניתן אישור מפורש מהמשפחה או סודר מחליף השגחה. זה הכלל החשוב ביותר — הפרתו עלולה לסכן חיים.</div>
+      </div>
+    </div>
+
+    <div class="rule-card critical">
+      <div class="rule-num">2</div>
+      <div class="rule-content">
+        <div class="rule-title">אסור להכניס אנשים לבית</div>
+        <div class="rule-text">לא חברים, לא בני משפחה של העובד/ת, לא אנשי מקצוע — ללא אישור מראש מהמשפחה. שמירה על פרטיות המטופל/ת היא חובה.</div>
+      </div>
+    </div>
+
+    <div class="rule-card critical">
+      <div class="rule-num">3</div>
+      <div class="rule-content">
+        <div class="rule-title">אסור לצאת מהבית ללא תיאום</div>
+        <div class="rule-text">כל יציאה — קצרה ככל שתהיה — חייבת תיאום מראש. אין להשאיר את המטופל/ת ללא השגחה מאושרת אפילו לדקה.</div>
+      </div>
+    </div>
+
+    <div class="section-label">כללים נוספים</div>
+
+    <div class="rule-card">
+      <div class="rule-num">4</div>
+      <div class="rule-content">
+        <div class="rule-title">דיווח שוטף למשפחה</div>
+        <div class="rule-text">על מצב המטופל/ת, אכילה, שינה, מצב רוח, אירועים חריגים. תקשורת פתוחה היא הבסיס לאמון.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">5</div>
+      <div class="rule-content">
+        <div class="rule-title">תרופות לפי הנחיות בלבד</div>
+        <div class="rule-text">אסור לחרוג ממינון, לדלג על מנות או להוסיף תרופות מהמרפאה הביתית ללא אישור. כל שינוי דורש אישור רפואי או משפחתי.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">6</div>
+      <div class="rule-content">
+        <div class="rule-title">יום מנוחה שבועי — 25 שעות</div>
+        <div class="rule-text">זכות חוקית של העובד/ת. ביום זה התשלום הוא שכר יומי רגיל ללא תוספת. יש לתאם מחליף או לוודא שיש מי שמשגיח על המטופל/ת.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">7</div>
+      <div class="rule-content">
+        <div class="rule-title">חובת ביטוח לאומי</div>
+        <div class="rule-text">המעסיק חייב לשלם דמי ביטוח לאומי גם עבור עובד/ת שאינו/ה חוקי/ת. אי־תשלום עלול להוביל לקנסות ותביעות.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">8</div>
+      <div class="rule-content">
+        <div class="rule-title">המשך עבודה בזמן אשפוז</div>
+        <div class="rule-text">אם המטופל/ת מאושפז/ת, העובד/ת ממשיך/ה בתפקידו/ה במידת הצורך, בהתאם להנחיות המשפחה.</div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rule-num">9</div>
+      <div class="rule-content">
+        <div class="rule-title">אין זכויות סוציאליות</div>
+        <div class="rule-text">בהעסקה זמנית כמחליף/ה: <strong>אין</strong> זכאות לפנסיה, דמי הבראה או פיצויי פיטורין. יש לוודא שהעובד/ת מבין/ה זאת לפני החתימה.</div>
+      </div>
+    </div>
+  `;
+};
+
+/* ─── PAYMENTS ───────────────────────────────────────────────── */
+SCREENS.payments = function() {
+  setHeader('מעקב תשלומים', true);
+  const c = state.contract;
+  const dailyWage = parseFloat(c.dailyWage) || 0;
+  const days = daysBetween(c.startDate, c.endDate);
+  const totalEst = dailyWage * (days || 0);
+  const totalPaid = state.payments.reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+  const balance = totalEst - totalPaid;
+
+  const paymentList = state.payments.length === 0
+    ? `<div class="empty-state">
+         <div class="empty-icon">₪</div>
+         <div class="empty-title">עדיין אין תשלומים מתועדים</div>
+         <div class="empty-desc">בתום כל מחזור תשלום — תעדו את הסכום ותפיקו אישור קבלה לחתימת העובד/ת.</div>
+       </div>`
+    : state.payments.slice().reverse().map(p => `
+        <div class="receipt-row">
+          <div class="receipt-head">
+            <div>
+              <div class="receipt-date">${formatDateHe(p.paymentDate)}</div>
+              <div class="receipt-meta">${p.daysCovered} ימי עבודה · ${formatDateHe(p.periodStart)} – ${formatDateHe(p.periodEnd)}</div>
+            </div>
+            <div class="receipt-amount">₪${formatMoney(p.amount)}</div>
+          </div>
+          <div class="receipt-meta">${methodLabel(p.method)}${p.notes ? ' · ' + escapeHtml(p.notes) : ''}</div>
+          <div class="receipt-actions">
+            <button class="btn btn-secondary" onclick="generateReceiptPdf('${p.id}')">הפקת אישור PDF</button>
+            <button class="btn btn-danger" onclick="deletePayment('${p.id}')">מחיקה</button>
+          </div>
+        </div>
+      `).join('');
+
+  $('#appMain').innerHTML = `
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-label">סה״כ צפוי</div>
+        <div class="stat-value">₪${formatMoney(totalEst)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">שולם בפועל</div>
+        <div class="stat-value accent">₪${formatMoney(totalPaid)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">יתרה</div>
+        <div class="stat-value">₪${formatMoney(balance)}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">תשלום חדש</div>
+      <div class="card-sub">תיעוד תשלום חדש יוצר אוטומטית אישור קבלת שכר עם הצהרת היעדר תביעות, ניתן להפיקו ל־PDF לחתימה.</div>
+
+      <div class="field-row">
+        <div class="field"><label>תאריך תשלום</label>
+          <input type="date" id="np_date" value="${todayIso()}"></div>
+        <div class="field"><label>מספר ימי עבודה</label>
+          <input type="number" inputmode="numeric" id="np_days" placeholder="0" oninput="recalcPaymentAmount()"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label>תקופה — מתאריך</label>
+          <input type="date" id="np_pstart" value="${escapeHtml(c.startDate)}"></div>
+        <div class="field"><label>עד תאריך</label>
+          <input type="date" id="np_pend" value="${escapeHtml(c.endDate)}"></div>
+      </div>
+
+      <div class="field"><label>סכום ששולם בפועל (₪)</label>
+        <input type="number" inputmode="decimal" id="np_amount" placeholder="${dailyWage ? formatMoney(dailyWage) + ' לכל יום עבודה' : 'הזינו סכום'}">
+        <div class="hint">החישוב מתעדכן אוטומטית לפי השכר היומי × ימי העבודה. ניתן לשנות ידנית.</div>
+      </div>
+
+      <div class="field"><label>אופן תשלום</label>
+        <div class="radio-group inline">
+          <label class="opt"><input type="radio" name="np_method" value="transfer" checked><span>העברה</span></label>
+          <label class="opt"><input type="radio" name="np_method" value="check"><span>צ׳ק</span></label>
+          <label class="opt"><input type="radio" name="np_method" value="cash"><span>מזומן</span></label>
+        </div>
+      </div>
+
+      <div class="field"><label>הערות (אופציונלי)</label>
+        <input type="text" id="np_notes" placeholder="לדוגמה: כולל החזר על מזון"></div>
+
+      <button class="btn btn-primary btn-block" onclick="addPayment()">תיעוד תשלום ויצירת אישור</button>
+    </div>
+
+    <div class="section-label">היסטוריית תשלומים</div>
+    ${paymentList}
+  `;
+};
+
+window.recalcPaymentAmount = function() {
+  const dailyWage = parseFloat(state.contract.dailyWage) || 0;
+  const days = parseFloat($('#np_days')?.value) || 0;
+  const amountEl = $('#np_amount');
+  if (dailyWage > 0 && days > 0 && amountEl && !amountEl.dataset.userTouched) {
+    amountEl.value = (dailyWage * days).toFixed(2).replace(/\.00$/, '');
+  }
+};
+
+window.addPayment = function() {
+  const amount = parseFloat($('#np_amount').value);
+  const days = parseFloat($('#np_days').value);
+  if (!amount || amount <= 0) { toast('יש להזין סכום תשלום'); return; }
+  if (!days || days <= 0) { toast('יש להזין מספר ימי עבודה'); return; }
+  const p = {
+    id: uid(),
+    paymentDate: $('#np_date').value || todayIso(),
+    daysCovered: days,
+    periodStart: $('#np_pstart').value,
+    periodEnd: $('#np_pend').value,
+    amount: amount,
+    method: $$('input[name="np_method"]').find(r => r.checked)?.value || 'transfer',
+    notes: $('#np_notes').value.trim()
+  };
+  state.payments.push(p);
+  saveState();
+  toast('התשלום תועד בהצלחה');
+  navigate('payments');
+};
+
+window.deletePayment = function(id) {
+  if (!confirm('למחוק את התשלום הזה? פעולה זו אינה הפיכה.')) return;
+  state.payments = state.payments.filter(p => p.id !== id);
+  saveState();
+  toast('התשלום נמחק');
+  navigate('payments');
+};
+
+function methodLabel(m) {
+  return m === 'transfer' ? 'העברה בנקאית' : m === 'check' ? 'צ׳ק' : m === 'cash' ? 'מזומן' : '';
+}
+
+/* ─── NOTES ──────────────────────────────────────────────────── */
+SCREENS.notes = function() {
+  setHeader('הערות ומשימות', true);
+  const list = state.notes.length === 0
+    ? `<div class="empty-state">
+         <div class="empty-icon">✎</div>
+         <div class="empty-title">אין הערות עדיין</div>
+         <div class="empty-desc">תיעוד אירועים, משימות לטיפול, התרשמויות מהעובד/ת.</div>
+       </div>`
+    : state.notes.slice().reverse().map(n => `
+        <div class="note-item">
+          <button class="note-del" onclick="deleteNote('${n.id}')">×</button>
+          <div class="note-date">${formatDateHe(n.date)}</div>
+          <div class="note-text">${escapeHtml(n.text)}</div>
+        </div>
+      `).join('');
+
+  $('#appMain').innerHTML = `
+    <div class="card">
+      <div class="card-title">הערה חדשה</div>
+      <div class="field"><textarea id="note_text" rows="3" placeholder="כתבו כאן…"></textarea></div>
+      <button class="btn btn-primary btn-block" onclick="addNote()">הוספת הערה</button>
+    </div>
+    <div class="section-label">הערות קודמות</div>
+    ${list}
+  `;
+};
+
+window.addNote = function() {
+  const text = $('#note_text').value.trim();
+  if (!text) { toast('הערה ריקה'); return; }
+  state.notes.push({ id: uid(), date: todayIso(), text });
+  saveState();
+  toast('ההערה נוספה');
+  navigate('notes');
+};
+
+window.deleteNote = function(id) {
+  state.notes = state.notes.filter(n => n.id !== id);
+  saveState();
+  navigate('notes');
+};
+
+/* ─── SETTINGS ───────────────────────────────────────────────── */
+SCREENS.settings = function() {
+  setHeader('הגדרות', true);
+  const langGrid = Object.entries(LANGS).filter(([k]) => k !== 'he').map(([k, l]) => `
+    <button class="lang-pick ${state.workerLang === k ? 'active' : ''}" onclick="setWorkerLang('${k}')">
+      <div class="lang-pick-name">${l.name}</div>
+      <div class="lang-pick-native">${l.native}</div>
+    </button>
+  `).join('');
+
+  $('#appMain').innerHTML = `
+    <div class="card">
+      <div class="card-title">שפת העובד/ת לתרגום</div>
+      <div class="card-sub">השפה שתופיע במסמכים שמופקים, כעמוד תרגום עזר. <strong>הגרסה העברית היא הגרסה המחייבת מבחינה משפטית.</strong></div>
+      <div class="lang-grid">${langGrid}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ניהול נתונים</div>
+      <div class="card-sub">כל הנתונים נשמרים מקומית במכשיר זה בלבד (localStorage). בחרי בהיקף הניקוי המתאים — שימי לב, אין שחזור לאחר מחיקה.</div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 6px;">
+
+        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;">
+          <div style="font-weight: 600; margin-bottom: 4px; font-size: 14.5px;">היסטוריית תשלומים בלבד</div>
+          <div style="font-size: 12.5px; color: var(--ink-mute); margin-bottom: 10px; line-height: 1.5;">מוחק את רשימת התשלומים. שאר הנתונים — צדדים, חוזה, צ׳קליסט והערות — נשארים.</div>
+          <button class="btn btn-secondary btn-block" onclick="clearPaymentsOnly()">מחיקת היסטוריית תשלומים</button>
+        </div>
+
+        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; background: rgba(168,139,92,0.04);">
+          <div style="font-weight: 600; margin-bottom: 4px; font-size: 14.5px;">מטפל/ת חדש/ה — חוזה חדש</div>
+          <div style="font-size: 12.5px; color: var(--ink-mute); margin-bottom: 10px; line-height: 1.5;">מוחק את פרטי העובד/ת, החוזה, התשלומים, הצ׳קליסט וההערות. <strong>פרטי המשפחה (מעסיק) ושפת התרגום נשמרים</strong> כדי להתחיל מחזור חדש בקלות.</div>
+          <button class="btn btn-warning btn-block" onclick="newReplacement()">איפוס לחוזה חדש</button>
+        </div>
+
+        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;">
+          <div style="font-weight: 600; margin-bottom: 4px; font-size: 14.5px;">איפוס מלא</div>
+          <div style="font-size: 12.5px; color: var(--ink-mute); margin-bottom: 10px; line-height: 1.5;">מוחק <strong>הכול</strong> — כולל פרטי המעסיק. מומלץ לפני העברת המכשיר או בסיום מוחלט של השימוש.</div>
+          <button class="btn btn-danger btn-block" onclick="resetAll()">איפוס כל הנתונים</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card" style="background: var(--bg-soft);">
+      <div class="card-title" style="font-size: 15px;">על האפליקציה</div>
+      <div class="card-sub" style="margin-bottom: 0;">
+        <strong>Hub2Care · מנהל עובד מחליף</strong><br>
+        כלי עזר לתיאום הוגן, שקוף ומכבד בין משפחות מטפלות לבין עובדים זרים מחליפים בתחום הסיעוד בישראל.
+        אינו מהווה ייעוץ משפטי. במקרה של ספק יש להיוועץ עם עורך/ת דין או רשות אוכלוסין והגירה.
+      </div>
+    </div>
+  `;
+};
+
+window.setWorkerLang = function(lang) {
+  state.workerLang = lang;
+  saveState();
+  navigate('settings');
+};
+
+window.clearPaymentsOnly = function() {
+  if (state.payments.length === 0) {
+    toast('אין תשלומים למחיקה');
+    return;
+  }
+  if (!confirm('פעולה זו תמחק את כל ' + state.payments.length + ' התשלומים בהיסטוריה. שאר הנתונים יישארו. להמשיך?')) return;
+  state.payments = [];
+  saveState();
+  toast('היסטוריית התשלומים נמחקה');
+  navigate('settings');
+};
+
+window.newReplacement = function() {
+  if (!confirm('פעולה זו מתחילה חוזה חדש למטפל/ת חדש/ה. תימחק כל המידע על העובד/ת הנוכחי/ת — חוזה, תשלומים, צ׳קליסט והערות. פרטי המשפחה (מעסיק) יישמרו. להמשיך?')) return;
+  if (!confirm('בטוחה? אי אפשר להחזיר את הנתונים לאחר מחיקה.')) return;
+  const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  // Preserve employer details + worker language preference
+  fresh.employer = state.employer;
+  fresh.workerLang = state.workerLang;
+  state = fresh;
+  saveState();
+  toast('מוכן לחוזה חדש — מלאי פרטי עובד/ת');
+  navigate('home');
+};
+
+window.resetAll = function() {
+  if (!confirm('פעולה זו תמחק את כל הנתונים — פרטי הצדדים, ההסכם, התשלומים, ההערות והצ׳קליסט. האם להמשיך?')) return;
+  if (!confirm('בטוחים? אי אפשר להחזיר את הנתונים לאחר מחיקה.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  toast('כל הנתונים נמחקו');
+  navigate('home');
+};
+
+/* ─── Header helpers ─────────────────────────────────────────── */
+function setHeader(title, withBack) {
+  const hdr = $('#appHeader');
+  if (withBack) {
+    hdr.classList.add('with-back');
+    $('#headerExtra').innerHTML = `<span class="screen-title">${escapeHtml(title)}</span>`;
+    // back button on right side (RTL)
+    if (!hdr.querySelector('.back-btn')) {
+      const back = document.createElement('button');
+      back.className = 'back-btn';
+      back.innerHTML = '›';
+      back.onclick = () => navigate('home');
+      hdr.appendChild(back);
+    }
+  } else {
+    hdr.classList.remove('with-back');
+    const ex = hdr.querySelector('.back-btn');
+    if (ex) ex.remove();
+  }
+}
+</script>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   PDF GENERATION — via native browser Print → Save as PDF
+   This produces selectable-text PDFs with native font rendering for
+   Hebrew, Russian, Tagalog, Malayalam — no canvas rasterization,
+   no CDN dependencies, smaller files, better legal document quality.
+   ════════════════════════════════════════════════════════════════ */
+
+const PRINT_DOC_CSS = `
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page { size: A4; margin: 0; }
+
+  body {
+    background: #e8e6e0;
+    color: #1a1a1a;
+    font-family: 'Heebo', 'Noto Sans', sans-serif;
+    font-size: 13px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 88px 0 24px 0;
+  }
+
+  .print-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 18mm 18mm;
+    background: white;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    margin: 0 auto 24px auto;
+    page-break-after: always;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .print-page:last-child { page-break-after: auto; margin-bottom: 0; }
+
+  .print-he { direction: rtl; text-align: right; font-family: 'Frank Ruhl Libre', 'Heebo', serif; }
+  .print-en { direction: ltr; text-align: left; font-family: 'EB Garamond', 'Noto Sans', serif; }
+  .print-ru { direction: ltr; text-align: left; font-family: 'EB Garamond', 'Noto Sans', serif; }
+  .print-tl { direction: ltr; text-align: left; font-family: 'EB Garamond', 'Noto Sans', serif; }
+  .print-ml { direction: ltr; text-align: left; font-family: 'Noto Sans Malayalam', 'Noto Sans', serif; }
+
+  .print-header {
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .print-brand {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1a1a1a;
+  }
+  .print-en .print-brand, .print-ru .print-brand, .print-tl .print-brand, .print-ml .print-brand {
+    font-family: 'EB Garamond', serif;
+  }
+  .print-meta { font-size: 10.5px; color: #666; letter-spacing: 0.04em; }
+  .print-title {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .print-subtitle {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 22px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .print-binding-note {
+    background: #FBF5E8;
+    border: 1px solid #E0D4B5;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #6B5A2A;
+    margin-bottom: 22px;
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+  .print-section { margin-bottom: 18px; }
+  .print-section-title {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #d4cdc0;
+  }
+  .print-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    border-bottom: 1px dotted #d4cdc0;
+    gap: 14px;
+  }
+  .print-row .pl { color: #555; min-width: 35%; }
+  .print-row .pv { color: #1a1a1a; font-weight: 500; flex: 1; text-align: end; word-break: break-word; }
+  .print-en .print-row .pv, .print-ru .print-row .pv, .print-tl .print-row .pv, .print-ml .print-row .pv { text-align: right; }
+  .print-he .print-row .pv { text-align: left; }
+  .print-list { font-size: 12.5px; line-height: 1.7; padding-inline-start: 18px; }
+  .print-list li { margin-bottom: 2px; }
+  .print-text { font-size: 12.5px; line-height: 1.65; margin-bottom: 6px; }
+  .print-checklist { font-size: 12.5px; line-height: 1.8; }
+  .print-checklist .pchk { display: flex; align-items: center; gap: 8px; }
+  .print-checklist .pbox {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1.2px solid #1a1a1a;
+    text-align: center;
+    font-size: 10px;
+    line-height: 11px;
+    flex-shrink: 0;
+  }
+  .print-checklist .pbox.checked::before { content: '✓'; }
+  .print-rule-critical {
+    background: #FAEDED;
+    border: 1px solid #C99A9A;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #7A2222;
+  }
+  .print-signatures {
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .print-sig-line {
+    border-top: 1px solid #1a1a1a;
+    margin-top: 36px;
+    padding-top: 6px;
+    font-size: 11px;
+    color: #555;
+  }
+  .print-footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #d4cdc0;
+    font-size: 10px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Toolbar — hidden during print */
+  .print-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1a1a1a;
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    font-family: 'Heebo', sans-serif;
+    direction: rtl;
+  }
+  .print-toolbar .info {
+    color: #c8c4b8;
+    font-size: 12.5px;
+    margin-inline-end: auto;
+    line-height: 1.4;
+  }
+  .print-toolbar .info b { color: white; }
+  .print-toolbar button {
+    background: #4A5D4F;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .print-toolbar button.secondary {
+    background: transparent;
+    border: 1px solid #888;
+    padding: 9px 16px;
+  }
+  .print-toolbar button:hover { opacity: 0.92; }
+
+  @media print {
+    body { padding: 0 !important; background: white !important; }
+    .print-toolbar { display: none !important; }
+    .print-page {
+      box-shadow: none !important;
+      margin: 0 !important;
+      width: 100% !important;
+      min-height: 100vh !important;
+    }
+  }
+`;
+
+function openPrintWindow(pagesHtml, docTitle) {
+  const fullDoc = '<!DOCTYPE html>' +
+'<html lang="he" dir="rtl">' +
+'<head>' +
+'<meta charset="UTF-8">' +
+'<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+'<title>' + escapeHtml(docTitle) + '</title>' +
+'<link rel="preconnect" href="https://fonts.googleapis.com">' +
+'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+'<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">' +
+'<style>' + PRINT_DOC_CSS + '</style>' +
+'</head>' +
+'<body>' +
+'<div class="print-toolbar">' +
+'<div class="info">לחיצה על הכפתור תפתח את חלון ההדפסה — ביעד בחר <b>"Save as PDF"</b> כדי לשמור</div>' +
+'<button onclick="window.print()">🖨 שמירה כ־PDF / הדפסה</button>' +
+'<button class="secondary" onclick="window.close()">סגירה</button>' +
+'</div>' +
+pagesHtml.join('\n') +
+'<scr' + 'ipt>' +
+'(function(){' +
+'  function triggerPrint(){' +
+'    setTimeout(function(){ try { window.print(); } catch(e) {} }, 700);' +
+'  }' +
+'  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {' +
+'    document.fonts.ready.then(triggerPrint).catch(triggerPrint);' +
+'  } else {' +
+'    setTimeout(triggerPrint, 1400);' +
+'  }' +
+'})();' +
+'</scr' + 'ipt>' +
+'</body>' +
+'</html>';
+
+  const w = window.open('', '_blank');
+  if (!w) {
+    return false;
+  }
+  try {
+    w.document.open();
+    w.document.write(fullDoc);
+    w.document.close();
+    w.focus();
+    return true;
+  } catch (err) {
+    console.error('Print window error:', err);
+    return false;
+  }
+}
+
+window.generateContractPdf = function() {
+  if (currentScreen === 'contract') saveContractForm(true);
+  if (!state.employer.name || !state.worker.name) {
+    toast('יש למלא תחילה את פרטי הצדדים');
+    return;
+  }
+  if (!state.contract.startDate || !state.contract.endDate || !state.contract.dailyWage) {
+    toast('יש למלא תקופת העסקה ושכר');
+    return;
+  }
+
+  const heHtml = buildContractHtml('he', 1, 2, true);
+  const workerHtml = buildContractHtml(state.workerLang, 2, 2, false);
+
+  const ok = openPrintWindow(
+    [heHtml, workerHtml],
+    'הסכם העסקה — ' + (state.worker.name || 'עובד')
+  );
+
+  if (!ok) {
+    toast('יש לאפשר חלונות קופצים בדפדפן ולנסות שוב');
+  } else {
+    toast('בחלון שנפתח — לחץ "Save as PDF"');
+  }
+};
+
+function buildContractHtml(lang, pageNum, pageTotal, isMaster) {
+  const c = state.contract, e = state.employer, w = state.worker;
+  const dirClass = `print-${lang}`;
+  const dash = '—';
+  const v = (s) => s ? escapeHtml(s) : `<span style="color:#aaa">${dash}</span>`;
+  const dateFmt = lang === 'he' ? formatDateHe : formatDateLatin;
+
+  const dutyKeys = ['bathing','dressing','feeding','mobility','supervision','meds','escort','cleaning','laundry','report'];
+  const dutyTrans = { bathing: 'd_bathing', dressing: 'd_dressing', feeding: 'd_feeding', mobility: 'd_mobility', supervision: 'd_supervision', meds: 'd_meds', escort: 'd_escort', cleaning: 'd_cleaning', laundry: 'd_laundry', report: 'd_report' };
+  const dutiesItems = dutyKeys.map(k => `
+    <div class="pchk">
+      <span class="pbox ${c.duties[k] ? 'checked' : ''}"></span>
+      <span>${tr(dutyTrans[k], lang)}</span>
+    </div>`).join('');
+
+  const foodLine = c.foodIncluded === 'yes'
+    ? tr('foodIncluded', lang)
+    : tr('foodNotIncluded', lang) + (c.weeklyFood ? ` · ${tr('weeklyFood', lang)}: ₪${formatMoney(c.weeklyFood)}` : '');
+
+  const payTimingLine = c.paymentTiming === 'every'
+    ? `${tr('payEvery', lang).replace('X', c.paymentEveryDays || '?')}`
+    : tr('payAtEnd', lang);
+
+  const payMethodLine = c.paymentMethod === 'transfer' ? tr('bankTransfer', lang)
+                      : c.paymentMethod === 'check' ? tr('check', lang)
+                      : tr('cash', lang);
+
+  return `
+    <div class="print-page ${dirClass}">
+      <div class="print-header">
+        <div class="print-brand">Hub2Care · ${lang === 'he' ? 'מנהל עובד מחליף' : 'Replacement Caregiver Manager'}</div>
+        <div class="print-meta">${tr('signedOn', lang)}: ${(lang === 'he' ? formatDateHe : formatDateLatin)(todayIso())}</div>
+      </div>
+
+      <div class="print-title">${tr('contractTitle', lang)}</div>
+      <div class="print-subtitle">${tr('contractSubtitle', lang)}</div>
+
+      ${!isMaster ? `<div class="print-binding-note">⚠ ${tr('bindingNotice', lang)}</div>` : ''}
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s1', lang)}</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+          <div>
+            <div style="font-weight:700; margin-bottom:4px;">${tr('employer', lang)}</div>
+            <div class="print-row"><span class="pl">${tr('fullName', lang)}</span><span class="pv">${v(e.name)}</span></div>
+            <div class="print-row"><span class="pl">${tr('idNum', lang)}</span><span class="pv">${v(e.id)}</span></div>
+            <div class="print-row"><span class="pl">${tr('address', lang)}</span><span class="pv">${v(e.address)}</span></div>
+            <div class="print-row"><span class="pl">${tr('phone', lang)}</span><span class="pv">${v(e.phone)}</span></div>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:4px;">${tr('worker', lang)}</div>
+            <div class="print-row"><span class="pl">${tr('fullName', lang)}</span><span class="pv">${v(w.name)}</span></div>
+            <div class="print-row"><span class="pl">${tr('passport', lang)}</span><span class="pv">${v(w.passport)}</span></div>
+            <div class="print-row"><span class="pl">${tr('country', lang)}</span><span class="pv">${v(w.country)}</span></div>
+            <div class="print-row"><span class="pl">${tr('phone', lang)}</span><span class="pv">${v(w.phone)}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s2', lang)}</div>
+        <div class="print-text">${tr('s2body', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s3', lang)}</div>
+        <div class="print-row"><span class="pl">${tr('startDate', lang)}</span><span class="pv">${v(dateFmt(c.startDate))}</span></div>
+        <div class="print-row"><span class="pl">${tr('endDate', lang)}</span><span class="pv">${v(dateFmt(c.endDate))}</span></div>
+        <div class="print-text" style="margin-top:6px; font-size:11.5px; color:#555;">${tr('s3note', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s4', lang)}</div>
+        <div class="print-row"><span class="pl">${tr('dailyWage', lang)}</span><span class="pv">₪${v(c.dailyWage ? formatMoney(c.dailyWage) : '')}</span></div>
+        <div class="print-row"><span class="pl">${tr('food', lang)}</span><span class="pv">${foodLine}</span></div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s5', lang)}</div>
+        <div class="print-row"><span class="pl">${tr('payTiming', lang)}</span><span class="pv">${payTimingLine}</span></div>
+        <div class="print-row"><span class="pl">${tr('payMethod', lang)}</span><span class="pv">${payMethodLine}</span></div>
+        <div class="print-text" style="margin-top:6px; font-size:11.5px; color:#555;">${tr('s5sign', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s6', lang)}</div>
+        <div class="print-checklist" style="display:grid; grid-template-columns:1fr 1fr; gap:4px 18px;">
+          ${dutiesItems}
+        </div>
+        ${c.customDuties ? `<div style="margin-top:10px;"><strong>${tr('d_extra', lang)}:</strong><br>${escapeHtml(c.customDuties)}</div>` : ''}
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s6b', lang)}</div>
+        <div class="print-rule-critical">⚠ ${tr('cr_alone', lang)}</div>
+        <div class="print-rule-critical">⚠ ${tr('cr_visitors', lang)}</div>
+        <div class="print-rule-critical">⚠ ${tr('cr_leave', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s6e', lang)}</div>
+        <div class="print-text">${tr('s6e_intro', lang)}</div>
+        <ul class="print-list">
+          <li>${tr('s6e_housing', lang)}</li>
+          <li>${tr('s6e_food', lang)}</li>
+          <li>${tr('s6e_insurance', lang)}</li>
+          <li>${tr('s6e_bituach', lang)}</li>
+        </ul>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s7', lang)}</div>
+        <div class="print-text">${tr('s7body', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s8', lang)}</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+          <div>
+            <div style="font-weight:700; margin-bottom:4px;">✓ ${tr('ent_yes', lang)}</div>
+            <ul class="print-list">
+              <li>${tr('ent_rest', lang)}</li>
+              <li>${tr('ent_pay', lang)}</li>
+              <li>${tr('ent_running', lang)}</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:4px; color:#7A2222;">✗ ${tr('ent_no', lang)}</div>
+            <ul class="print-list">
+              <li>${tr('ent_pension', lang)}</li>
+              <li>${tr('ent_recreation', lang)}</li>
+              <li>${tr('ent_severance', lang)}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s9', lang)}</div>
+        <div class="print-text">${tr('s9body', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s10', lang)}</div>
+        <div class="print-text">${tr('s10body', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s13', lang)}</div>
+        <div class="print-text">${tr('s13body', lang)}</div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s14', lang)}</div>
+        <div class="print-text">${tr('s14body', lang)}</div>
+      </div>
+
+      ${c.notes ? `
+      <div class="print-section">
+        <div class="print-section-title">${tr('s15notes', lang)}</div>
+        <div class="print-text" style="white-space:pre-wrap;">${escapeHtml(c.notes)}</div>
+      </div>` : ''}
+
+      <div class="print-signatures">
+        <div>
+          <div style="font-size:11px; color:#555; margin-bottom:4px;">${tr('sigEmployer', lang)}</div>
+          <div class="print-sig-line">${tr('date', lang)}: __________________</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:#555; margin-bottom:4px;">${tr('sigWorker', lang)}</div>
+          <div class="print-sig-line">${tr('date', lang)}: __________________</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <div style="font-size:11px; color:#555; margin-bottom:4px;">${tr('sigWitness', lang)}</div>
+        <div class="print-sig-line" style="max-width:50%;">${tr('date', lang)}: __________________</div>
+      </div>
+
+      <div class="print-footer">
+        <div>${tr('generated', lang)}</div>
+        <div>${tr('pageOf', lang).replace('{n}', pageNum).replace('{m}', pageTotal)}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ─── Receipt PDF ─────────────────────────────────────────────── */
+window.generateReceiptPdf = function(paymentId) {
+  const p = state.payments.find(pm => pm.id === paymentId);
+  if (!p) { toast('תשלום לא נמצא'); return; }
+  if (!state.employer.name || !state.worker.name) {
+    toast('יש למלא תחילה את פרטי הצדדים');
+    return;
+  }
+
+  const heHtml = buildReceiptHtml(p, 'he', 1, 2);
+  const workerHtml = buildReceiptHtml(p, state.workerLang, 2, 2);
+
+  const ok = openPrintWindow(
+    [heHtml, workerHtml],
+    'אישור קבלת שכר — ' + (state.worker.name || '')
+  );
+
+  if (!ok) {
+    toast('יש לאפשר חלונות קופצים בדפדפן ולנסות שוב');
+  } else {
+    toast('בחלון שנפתח — לחץ "Save as PDF"');
+  }
+};
+
+function buildReceiptHtml(p, lang, pageNum, pageTotal) {
+  const e = state.employer, w = state.worker;
+  const dirClass = `print-${lang}`;
+  const v = (s) => s ? escapeHtml(s) : `<span style="color:#aaa">—</span>`;
+  const dateFmt = lang === 'he' ? formatDateHe : formatDateLatin;
+  const isMaster = lang === 'he';
+  const methodKey = p.method === 'transfer' ? 'bankTransfer' : p.method === 'check' ? 'check' : 'cash';
+
+  return `
+    <div class="print-page ${dirClass}">
+      <div class="print-header">
+        <div class="print-brand">Hub2Care · ${lang === 'he' ? 'אישור קבלת שכר' : 'Wage Receipt'}</div>
+        <div class="print-meta">${tr('signedOn', lang)}: ${dateFmt(todayIso())}</div>
+      </div>
+
+      <div class="print-title">${tr('receiptTitle', lang)}</div>
+      <div class="print-subtitle">${tr('receiptIntro', lang)}</div>
+
+      ${!isMaster ? `<div class="print-binding-note">⚠ ${tr('bindingNotice', lang)}</div>` : ''}
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('s1', lang)}</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+          <div>
+            <div style="font-weight:700; margin-bottom:4px;">${tr('employer', lang)}</div>
+            <div class="print-row"><span class="pl">${tr('fullName', lang)}</span><span class="pv">${v(e.name)}</span></div>
+            <div class="print-row"><span class="pl">${tr('idNum', lang)}</span><span class="pv">${v(e.id)}</span></div>
+            <div class="print-row"><span class="pl">${tr('address', lang)}</span><span class="pv">${v(e.address)}</span></div>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:4px;">${tr('worker', lang)}</div>
+            <div class="print-row"><span class="pl">${tr('fullName', lang)}</span><span class="pv">${v(w.name)}</span></div>
+            <div class="print-row"><span class="pl">${tr('passport', lang)}</span><span class="pv">${v(w.passport)}</span></div>
+            <div class="print-row"><span class="pl">${tr('country', lang)}</span><span class="pv">${v(w.country)}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${lang === 'he' ? 'פרטי התשלום' : (lang === 'en' ? 'Payment Details' : (lang === 'ru' ? 'Сведения об оплате' : (lang === 'tl' ? 'Mga Detalye ng Bayad' : 'പേയ്മെന്റ് വിശദാംശങ്ങൾ')))}</div>
+        <div class="print-row"><span class="pl">${tr('paymentDate', lang)}</span><span class="pv">${v(dateFmt(p.paymentDate))}</span></div>
+        <div class="print-row"><span class="pl">${tr('forPeriod', lang)}</span><span class="pv">${v(dateFmt(p.periodStart))} – ${v(dateFmt(p.periodEnd))}</span></div>
+        <div class="print-row"><span class="pl">${tr('daysWorked', lang)}</span><span class="pv">${v(p.daysCovered)}</span></div>
+        <div class="print-row"><span class="pl">${tr('amountPaid', lang)}</span><span class="pv" style="font-weight:700; font-size:14px;">₪ ${v(formatMoney(p.amount))}</span></div>
+        <div class="print-row"><span class="pl">${tr('payMethod', lang)}</span><span class="pv">${tr(methodKey, lang)}</span></div>
+        ${p.notes ? `<div class="print-row"><span class="pl">${lang === 'he' ? 'הערות' : 'Notes'}</span><span class="pv">${escapeHtml(p.notes)}</span></div>` : ''}
+      </div>
+
+      <div class="print-section">
+        <div class="print-section-title">${tr('workerDecl', lang)}</div>
+        <div class="print-text" style="font-weight:600; margin-bottom:8px;">${tr('declHeader', lang)}</div>
+        <ul class="print-list">
+          <li>${tr('decl1', lang)}</li>
+          <li>${tr('decl2', lang)}</li>
+          <li>${tr('decl3', lang)}</li>
+          <li>${tr('decl4', lang)}</li>
+          <li>${tr('decl5', lang)}</li>
+        </ul>
+      </div>
+
+      <div class="print-section">
+        <div class="print-text" style="font-style:italic;">${tr('receiptUnderstand', lang)}</div>
+      </div>
+
+      <div class="print-signatures">
+        <div>
+          <div style="font-size:11px; color:#555; margin-bottom:4px;">${tr('sigEmployer', lang)}</div>
+          <div class="print-sig-line">${tr('date', lang)}: __________________</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:#555; margin-bottom:4px;">${tr('sigWorker', lang)}</div>
+          <div class="print-sig-line">${tr('date', lang)}: __________________</div>
+        </div>
+      </div>
+
+      <div class="print-footer">
+        <div>${tr('generated', lang)}</div>
+        <div>${tr('pageOf', lang).replace('{n}', pageNum).replace('{m}', pageTotal)}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ─── Font loader ────────────────────────────────────────────── */
+async function waitForFonts() {
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch {}
+  }
+  await new Promise(r => setTimeout(r, 50));
+}
+</script>
+
+</body>
+</html>
